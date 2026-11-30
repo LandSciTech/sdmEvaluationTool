@@ -212,13 +212,25 @@ sdm_tool <- function(
     })
 
     user_roles <- reactive({
-      dplyr::filter(
+      r <- dplyr::filter(
         users,
         .data$user_id == user_id(),
-        .data$user_roles != "admin"
-      ) |>
-        dplyr::pull(.data$user_roles) |>
-        unique()
+        .data$user_roles != "admin",
+        .data$deployment_id == .env$deployment_id
+      )
+
+      if (nrow(r) == 0) {
+        stop(
+          "No user roles for user '",
+          user_id(),
+          "' and deployment ID '",
+          deployment_id,
+          "'",
+          call. = FALSE
+        )
+      }
+
+      unique(dplyr::pull(r, .data$user_roles))
     })
 
     user_admin <- reactive({
