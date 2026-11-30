@@ -5,26 +5,30 @@
 \title{Launch the SDM Evaluation Tool Shiny Application}
 \usage{
 sdm_tool(
+  user = NULL,
+  user_db = NULL,
+  deployment_id = NULL,
   lang = "english",
   options = list(host = "0.0.0.0", port = 7405),
   tabs = c("overview", "predictions", "observations", "predictors", "model", "summary"),
-  user = NULL,
-  user_db = NULL,
   ...
 )
 }
 \arguments{
+\item{user}{Character. User ID. Placeholder for now, used for testing.}
+
+\item{user_db}{A data frame with credentials data or path to SQLite
+database created with \code{\link[shinymanager:create_db]{shinymanager::create_db()}}.}
+
+\item{deployment_id}{Character. Deployment ID. If NULL and there is only one
+available deployment for the user, that will be used. Otherwise will error.}
+
 \item{lang}{Character. Language of app; either \code{english} or \code{french}.}
 
 \item{options}{List. Shiny app options (passed to \code{options} in
 \code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
 
 \item{tabs}{Character. List the tabs/pages that the UI should have.}
-
-\item{user}{Character. User id. Placeholder for now, used for testing.}
-
-\item{user_db}{A data frame with credentials data or path to SQLite
-database created with \code{\link[shinymanager:create_db]{shinymanager::create_db()}}.}
 
 \item{...}{Other arguments passed to \code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
 }

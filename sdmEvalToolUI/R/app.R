@@ -1,12 +1,14 @@
 #' Launch the SDM Evaluation Tool Shiny Application
 #'
+#' @param user Character. User ID. Placeholder for now, used for testing.
+#' @param user_db A data frame with credentials data or path to SQLite
+#'   database created with [shinymanager::create_db()].
+#' @param deployment_id Character. Deployment ID. If NULL and there is only one
+#'   available deployment for the user, that will be used. Otherwise will error.
 #' @param lang Character. Language of app; either `english` or `french`.
 #' @param options List. Shiny app options (passed to `options` in
-#' [shiny::shinyApp()].
+#'   [shiny::shinyApp()].
 #' @param tabs Character. List the tabs/pages that the UI should have.
-#' @param user Character. User id. Placeholder for now, used for testing.
-#' @param user_db A data frame with credentials data or path to SQLite
-#' database created with [shinymanager::create_db()].
 #' @param ... Other arguments passed to [shiny::shinyApp()].
 #'
 #' @returns A Shiny app object. Launched in browser/viewer if interactive.
@@ -16,6 +18,9 @@
 #' sdm_tool()
 
 sdm_tool <- function(
+  user = NULL,
+  user_db = NULL,
+  deployment_id = NULL,
   lang = "english",
   options = list(host = "0.0.0.0", port = 7405),
   tabs = c(
@@ -26,8 +31,6 @@ sdm_tool <- function(
     "model",
     "summary"
   ),
-  user = NULL,
-  user_db = NULL,
   ...
 ) {
   # Pages - Names become pretty Tab names, values are ids used for navigation (input$sdm)
