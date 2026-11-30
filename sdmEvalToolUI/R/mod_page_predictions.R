@@ -50,7 +50,6 @@ mod_page_predictions_ui <- function(
 
 mod_page_predictions_server <- function(id = "predictions", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal

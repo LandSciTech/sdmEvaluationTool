@@ -71,7 +71,6 @@ mod_comp_spatial_prediction_server <- function(
   spatial_ids,
   map_views
 ) {
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
@@ -92,12 +91,11 @@ mod_comp_spatial_prediction_server <- function(
     })
 
     subunits <- reactive({
-      deployment_subunits_prep(deployment_id())
+      deployment_subunits_prep(deployment_id)
     })
 
     output$map <- leaflet::renderLeaflet({
       validate_ids(
-        deployment_id = deployment_id(),
         model_id = model_id(),
         species_id = species_id()
       )

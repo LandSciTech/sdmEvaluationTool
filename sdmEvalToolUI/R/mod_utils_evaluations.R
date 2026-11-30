@@ -67,7 +67,6 @@ mod_utils_evaluations_server <- function(
   abandoned,
   unsaved
 ) {
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(spatial_ids))
@@ -87,7 +86,6 @@ mod_utils_evaluations_server <- function(
     questions_init <- reactive({
       req(
         opts$user_id(),
-        deployment_id(),
         model_id(),
         species_id(),
         !abandoned()
@@ -100,7 +98,7 @@ mod_utils_evaluations_server <- function(
       # Get Questions and any existing Evaluations
       q <- prep_questions(
         component_id = component_id,
-        deployment_id = deployment_id(),
+        deployment_id = deployment_id,
         model_id = model_id(),
         species_id = species_id(),
         user_id = opts$user_id()

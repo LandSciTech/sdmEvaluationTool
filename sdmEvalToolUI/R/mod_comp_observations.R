@@ -74,7 +74,6 @@ mod_comp_observations_server <- function(
   spatial_ids, # ReactiveVal to be update
   map_views
 ) {
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
@@ -97,7 +96,7 @@ mod_comp_observations_server <- function(
     ))
 
     subunits <- reactive({
-      deployment_subunits_prep(deployment_id())
+      deployment_subunits_prep(deployment_id)
     })
 
     # Filter observations on the map

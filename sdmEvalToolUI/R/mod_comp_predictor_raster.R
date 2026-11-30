@@ -79,7 +79,6 @@ mod_comp_predictor_raster_server <- function(
   model_id,
   map_views
 ) {
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
 
@@ -115,7 +114,7 @@ mod_comp_predictor_raster_server <- function(
     })
 
     subunits <- reactive({
-      deployment_subunits_prep(deployment_id())
+      deployment_subunits_prep(deployment_id)
     })
 
     map <- reactive({

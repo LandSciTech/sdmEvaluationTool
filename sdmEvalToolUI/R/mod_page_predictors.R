@@ -58,7 +58,6 @@ mod_page_predictors_ui <- function(
 
 mod_page_predictors_server <- function(id = "predictors", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
   stopifnot(is.reactive(unsaved)) # reactiveVal

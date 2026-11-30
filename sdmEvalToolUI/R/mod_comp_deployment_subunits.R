@@ -75,7 +75,6 @@ mod_comp_deployment_subunits_server <- function(
   map_views
 ) {
   moduleServer(id, function(input, output, session) {
-    stopifnot(is.reactive(deployment_id))
     stopifnot(is.reactive(model_id))
     stopifnot(is.reactive(species_id))
     purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
@@ -87,14 +86,13 @@ mod_comp_deployment_subunits_server <- function(
 
     # Subunits only
     subunits <- reactive({
-      deployment_subunits_prep(deployment_id())
+      deployment_subunits_prep(deployment_id)
     })
 
     # Output leaflet map
     output$map <- leaflet::renderLeaflet({
       # Create sensible messages if missing
       validate_ids(
-        deployment_id = deployment_id(),
         model_id = model_id(),
         species_id = species_id()
       )

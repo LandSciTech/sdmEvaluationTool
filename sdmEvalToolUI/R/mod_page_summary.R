@@ -52,7 +52,6 @@ mod_page_summary_ui <- function(
 
 mod_page_summary_server <- function(id = "summary", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal

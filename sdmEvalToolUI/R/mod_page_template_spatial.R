@@ -72,7 +72,6 @@ mod_page_template_spatial_server <- function(id = "template_spatial", ...) {
   # It also includes `opts` which is a list of option-like reactives as well
   # as `map_views` which is a list of reactives tracking map views and active tabs
 
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal

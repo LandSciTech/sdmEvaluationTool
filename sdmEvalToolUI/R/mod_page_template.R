@@ -68,7 +68,6 @@ mod_page_template_server <- function(id = "template", ...) {
   # This also serves to remind the developer which args are passed from
   # the main app (in `app.R`) via `...`
   # It also includes `opts` which is a list of option-like reactives
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
