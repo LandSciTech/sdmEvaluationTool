@@ -55,7 +55,6 @@ mod_page_overview_ui <- function(id, title) {
 mod_page_overview_server <- function(id = "overview", ...) {
   # Expected arguments
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(overview_inputs)) # reactiveVal
@@ -130,13 +129,13 @@ mod_page_overview_server <- function(id = "overview", ...) {
     # Table for input keys
     tbl_top <- reactive({
       tbl() |>
-        dplyr::select("deployment_id", "model_id", "species_id") |>
+        dplyr::select("model_id", "species_id") |>
         dplyr::distinct()
     })
 
     # Mark abandoned
     observe({
-      req(tbl(), deployment_id(), model_id())
+      req(tbl(), model_id())
       if (species_id() == "") {
         s <- "ALL"
       } else {
@@ -144,9 +143,9 @@ mod_page_overview_server <- function(id = "overview", ...) {
       }
       a <- dplyr::filter(
         tbl(),
-        .data$deployment_id == deployment_id(),
+        .data$deployment_id == .env$deployment_id,
         .data$model_id == model_id(),
-        .data$species_id == s
+        .data$species_id == .env$s
       ) |>
         dplyr::select(
           "abandoned",
@@ -175,7 +174,7 @@ mod_page_overview_server <- function(id = "overview", ...) {
       evals_table(tbl(), opts$user_role())
     })
 
-    # Grab row inputs as Dep/model/species inputs
+    # Grab row inputs as Model/species inputs
     observe({
       # Update reactiveVal created by sdm_tool()
       i <- tbl_top() |>

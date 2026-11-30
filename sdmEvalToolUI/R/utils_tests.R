@@ -44,7 +44,7 @@ test_page <- function(
   if (module == "mod_page_overview") {
     server <- function(input, output, session) {
       mod_page_overview_server(
-        deployment_id = reactive(deployment_id),
+        deployment_id = deployment_id,
         model_id = reactive(model_id),
         species_id = reactive(species_id),
         opts = purrr::map(opts, \(o) reactive(force(o))),
@@ -57,13 +57,13 @@ test_page <- function(
   } else {
     server <- function(input, output, session) {
       get(paste0(module, "_server"))(
-        deployment_id = reactive(deployment_id),
+        deployment_id = deployment_id,
         model_id = reactive(model_id),
         species_id = reactive(species_id),
         opts = purrr::map(opts, \(o) reactive(force(o))),
         abandoned = reactiveVal(FALSE),
         unsaved = reactiveVal(FALSE),
-        map_views = purrr::map(map_views, \(m) reactive(force(m))),
+        map_views = purrr::map(map_views, \(m) reactive(force(m)))
       )
     }
   }
@@ -116,7 +116,7 @@ test_comp <- function(
 
   u <- list(
     "parent_id" = "test",
-    "deployment_id" = reactive(deployment_id),
+    "deployment_id" = deployment_id,
     "model_id" = reactive(model_id),
     "species_id" = reactive(species_id),
     "spatial_ids" = reactiveVal(spatial_ids),

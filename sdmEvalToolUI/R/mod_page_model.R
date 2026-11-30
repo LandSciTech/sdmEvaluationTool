@@ -51,7 +51,6 @@ mod_page_model_ui <- function(
 
 mod_page_model_server <- function(id = "model", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
