@@ -11,7 +11,7 @@
 test_comp_predictor_raster <- function(...) {
   test_comp(
     "mod_comp_predictor_raster",
-    use = c("parent_id", "model_id", "deployment_id", "map_views"),
+    use = c("parent_id", "model_id", "subunits", "map_views"),
     ...
   )
 }
@@ -52,7 +52,7 @@ mod_comp_predictor_raster_ui <- function(
             left = 10,
             width = 300,
             style = "padding-left:50px"
-          ),
+          )
         )
       )
     )
@@ -63,7 +63,7 @@ mod_comp_predictor_raster_ui <- function(
 #'
 #' @param id Module ID
 #' @param parent_id Parent tab ID (used to identify which tab is active)
-#' @param deployment_id Deployment ID. Required for subunits.
+#' @param subunits Spatial Data frame. Deployment subunits.
 #' @param model_id Model ID
 #' @param map_views List. List of reactiveVals `active_tab`, `set_by` and
 #'   `view` (list with zoom and lat/lon).
@@ -75,7 +75,7 @@ mod_comp_predictor_raster_ui <- function(
 mod_comp_predictor_raster_server <- function(
   id = "comp_predictor_raster",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   map_views
 ) {
@@ -113,17 +113,13 @@ mod_comp_predictor_raster_server <- function(
       )
     })
 
-    subunits <- reactive({
-      deployment_subunits_prep(deployment_id)
-    })
-
     map <- reactive({
       validate_ids(model_id = model_id)
       req(input_ready())
       predictor_raster_map(
         predictor_raster(),
         layers = isolate(input$predictor),
-        subunits = subunits()
+        subunits = subunits
       )
     })
 

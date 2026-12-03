@@ -45,8 +45,8 @@ mod_utils_evaluations_ui <- function(
 #' @param deployment_id Character. Deployment ID
 #' @param model_id Character. Model ID
 #' @param species_id Character. Species ID
-#' @param spatial_ids Reactive Character vector. Spatial Ids to use when populating
-#'   spatial evaluation selectizes.
+#' @param spatial_ids Character vector. Spatial Ids from subunits to use when
+#'   populating spatial evaluation selectizes.
 #' @param opts List. Options list of reactives, originates from [sdm_tool()].
 #' @param abandoned ReactiveVal indicating whether the evaluation has been
 #'   abandoned.
@@ -62,14 +62,13 @@ mod_utils_evaluations_server <- function(
   deployment_id,
   model_id,
   species_id,
-  spatial_ids = reactive(NULL),
+  spatial_ids = NULL,
   opts,
   abandoned,
   unsaved
 ) {
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
-  stopifnot(is.reactive(spatial_ids))
   stopifnot(is.reactive(abandoned)) # reactiveVal
   stopifnot(is.reactive(unsaved)) # reactiveVal
 
@@ -160,13 +159,13 @@ mod_utils_evaluations_server <- function(
     # Add server side processing for inputs that pre-list the spatial ids
     observe({
       # Note, we don't want this to run for non-spatial components
-      # So must depend on spatial_ids()
-      req(input$ready, spatial_ids(), questions_init())
+      # So must depend on spatial_ids
+      req(input$ready, spatial_ids, questions_init())
 
       spatial_ready(TRUE)
       ui_questions_update(
         questions_init(),
-        spatial_ids = spatial_ids()
+        spatial_ids = spatial_ids
       )
     })
 

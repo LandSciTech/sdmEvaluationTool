@@ -41,7 +41,7 @@ mod_page_predictions_ui <- function(
 #'
 #' @param id Shiny module ID
 #' @param ... Additional arguments passed via expand_dots including
-#' `deployment_id`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
+#' `deployment_id`, `subunits`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
 #' `map_views`. See [sdm_tool()] which programmatically calls all module pages.
 #'
 #' @returns Server function for Shiny module
@@ -58,9 +58,6 @@ mod_page_predictions_server <- function(id = "predictions", ...) {
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
 
   moduleServer(id, function(input, output, session) {
-    # Placeholder reactiveVal until map created
-    spatial_ids <- reactiveVal(NULL)
-
     # Prepare the evaluation questions
     spatial_selection <- mod_utils_evaluations_server(
       "eval",
@@ -68,7 +65,7 @@ mod_page_predictions_server <- function(id = "predictions", ...) {
       deployment_id = deployment_id,
       model_id = model_id,
       species_id = species_id,
-      spatial_ids = spatial_ids,
+      spatial_ids = subunits$id,
       opts = opts,
       abandoned = abandoned,
       unsaved = unsaved
@@ -77,11 +74,10 @@ mod_page_predictions_server <- function(id = "predictions", ...) {
     mod_comp_spatial_prediction_server(
       "spatial_prediction",
       parent_id = id,
-      deployment_id = deployment_id,
+      subunits = subunits,
       model_id = model_id,
       species_id = species_id,
       spatial_selection = spatial_selection,
-      spatial_ids = spatial_ids, #reactiveVal to update in module
       map_views = map_views
     )
   })
