@@ -105,7 +105,7 @@ test_that("evals_table_prep() requires valid user_role", {
   skip_if_no_data()
 
   expect_error(
-    evals_table_prep("holden", "invalid_role"),
+    evals_table_prep("holden", "invalid_role", "deployment1"),
     "Overview table only relevant for modelers and evaluators"
   )
 })
@@ -145,7 +145,6 @@ test_that("evals_table_prep() returns data frame with expected columns", {
       "model_abandoned",
       "model_name",
       "evaluation_create_user_name",
-      "model_name",
       "species_display",
       "component_name",
       "completed",

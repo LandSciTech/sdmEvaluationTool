@@ -82,7 +82,7 @@ mod_page_test_server <- function(id = "test", ...) {
         species_id = species_id()
       )
     }) |>
-      bindCache(deployment_id(), model_id(), species_id())
+      bindCache(model_id(), species_id())
 
     output$ui_questions <- renderUI({
       ui_questions(questions_init())
