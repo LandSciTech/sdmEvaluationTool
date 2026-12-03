@@ -99,38 +99,52 @@ test_that("evals_answered() counts only truthy responses", {
 })
 
 
-# Test evals_details() ----------------------------------------------------
+# Test evals_table_prep() ----------------------------------------------------
 
-test_that("evals_details() requires valid user_role", {
+test_that("evals_table_prep() requires valid user_role", {
   skip_if_no_data()
 
   expect_error(
-    evals_details("holden", "invalid_role"),
+    evals_table_prep("holden", "invalid_role"),
     "Overview table only relevant for modelers and evaluators"
   )
 })
 
-test_that("evals_details() returns data frame with expected columns", {
+test_that("evals_table_prep() returns data frame with expected columns", {
   skip_if_no_data()
 
-  expect_silent(e1 <- evals_details("testuser", "evaluator"))
-  #expect_silent(e2 <- evals_details("draper", "evaluator"))
+  # No evaluations (Modeler is not evaluator)
+  expect_message(
+    e0 <- evals_table_prep("testmodeler", "evaluator", "deployment1"),
+    "No access to 'deployment1' for 'testmodeler' in the role of 'evaluator'"
+  )
+  expect_s3_class(e0, "data.frame")
+  expect_equal(nrow(e0), 0)
 
+  # All evaluations (Modeler has all access)
+  expect_silent(e1 <- evals_table_prep("testmodeler", "modeler", "deployment1"))
   expect_s3_class(e1, "data.frame")
-  #expect_s3_class(e2, "data.frame")
+  expect_gt(nrow(e1), 0)
 
   # Modeler is not evaluator
-  #expect_true(!any(e1$evaluation_create_user_name == "James Holden"))
-  #expect_true(all(e2$evaluation_create_user_name == "Bobbie Draper"))
+  expect_true(!any(e1$evaluation_create_user_name == "Test Modeler"))
+
+  # Have evaluation role
+  expect_silent(e2 <- evals_table_prep("testuser", "evaluator", "deployment1"))
+  expect_s3_class(e2, "data.frame")
+  expect_gt(nrow(e2), 0)
+  expect_true(all(e2$evaluation_create_user_name == "Test User"))
+
+  # Modeller has access to evaluations from multiple users
+  expect_gt(nrow(e1), nrow(e2))
 
   expect_named(
-    e1,
+    e2,
     c(
       "abandoned",
       "model_abandoned",
-      "deployment_model_name",
+      "model_name",
       "evaluation_create_user_name",
-      "deployment_name",
       "model_name",
       "species_display",
       "component_name",
@@ -147,21 +161,13 @@ test_that("evals_details() returns data frame with expected columns", {
   )
 })
 
-test_that("evals_details() handles no evaluations access", {
-  skip_if_no_data()
-
-  expect_silent(e <- evals_details("holden", "evaluator"))
-  expect_s3_class(e, "data.frame")
-  expect_equal(nrow(e), 0)
-})
-
 
 # Test evals_table() ------------------------------------------------------
 
 test_that("evals_table() returns reactable", {
   skip_if_no_data()
 
-  e <- evals_details("testuser", "evaluator")
+  e <- evals_table_prep("testuser", "evaluator", "deployment1")
   expect_silent(evals_table(e, "evaluator")) |>
     expect_s3_class("reactable")
 })
@@ -169,7 +175,7 @@ test_that("evals_table() returns reactable", {
 test_that("evals_table() works for evaluator role", {
   skip_if_no_data()
 
-  e <- evals_details("testuser", "evaluator")
+  e <- evals_table_prep("testuser", "evaluator", "deployment1")
   expect_silent(evals_table(e, "evaluator")) |>
     expect_s3_class("reactable")
 })
@@ -178,9 +184,7 @@ test_that("evals_table() handles empty data", {
   empty_tbl <- data.frame(
     abandoned = logical(0),
     model_abandoned = logical(0),
-    deployment_model_name = character(0),
     evaluation_create_user_name = character(0),
-    deployment_name = character(0),
     model_name = character(0),
     species_display = character(0),
     component_name = character(0),

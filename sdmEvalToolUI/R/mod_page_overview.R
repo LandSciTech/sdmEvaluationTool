@@ -117,7 +117,7 @@ mod_page_overview_server <- function(id = "overview", ...) {
 
     # Table for display
     tbl <- reactive({
-      evals_details(opts$user_id(), opts$user_role())
+      evals_table_prep(opts$user_id(), opts$user_role(), deployment_id)
     }) |>
       bindEvent(
         opts$user_id(),
@@ -150,7 +150,7 @@ mod_page_overview_server <- function(id = "overview", ...) {
         dplyr::select(
           "abandoned",
           "model_abandoned",
-          "deployment_model_name",
+          "model_name",
           "species_id"
         ) |>
         dplyr::distinct()
@@ -190,7 +190,7 @@ mod_page_overview_server <- function(id = "overview", ...) {
       req(tbl_updated())
 
       shinyjs::delay(200, {
-        for (i in seq_len(dplyr::n_distinct(tbl()$deployment_id))) {
+        for (i in seq_len(dplyr::n_distinct(tbl()$model_id))) {
           shinyjs::runjs(
             "var btn = document.querySelector(\".sdm-header .rt-expander-button[aria-expanded='false']\");
           btn.click();"
@@ -206,8 +206,8 @@ mod_page_overview_server <- function(id = "overview", ...) {
 #' Create a Reactable Overview table
 #'
 #' Creates reactable table displaying evaluation progress for either modelers or
-#' evaluators. The table shows deployment-model combinations, species,
-#' components, and their completion status.
+#' evaluators. The table shows models, species, components, and their completion
+#' status.
 #'
 #' @param tbl Data frame. Evaluation details from `evals_details()`
 #' @param user_role Character. User role ("modeler", or "evaluator")
@@ -216,13 +216,13 @@ mod_page_overview_server <- function(id = "overview", ...) {
 #'
 #' @export
 #' @examplesIf have_data()
-#' tbl <- evals_details("testuser", "evaluator")
+#' tbl <- evals_details("testuser", "evaluator", "deployment1")
 #' evals_table(tbl, "evaluator")
 
 evals_table <- function(tbl, user_role) {
   # If evaluator only show evaluations created
-  # If modeler only show deployments created
-  group_by <- "deployment_model_name"
+  # If modeler only show models created
+  group_by <- "model_name"
   if (user_role == "modeler") {
     group_by <- c(group_by, "evaluation_create_user_name")
   }
@@ -241,7 +241,7 @@ evals_table <- function(tbl, user_role) {
     dplyr::summarize(
       progress = sum(.data$n_q_complete) / sum(.data$n_q),
       .by = c(
-        "deployment_model_name",
+        "model_name",
         "evaluation_create_user_name",
         "species_display",
         "species_id", # Key which determines button presence
@@ -252,7 +252,7 @@ evals_table <- function(tbl, user_role) {
     dplyr::mutate(button = NA) |>
     dplyr::relocate("button", .after = "species_display")
 
-  deployment_width <- 250
+  model_width <- 250
 
   reactable::reactable(
     tbl_top,
@@ -265,7 +265,7 @@ evals_table <- function(tbl, user_role) {
     details = function(index) {
       comp <- dplyr::filter(
         tbl_components,
-        .data$deployment_model_name == tbl_top$deployment_model_name[index],
+        .data$model_name == tbl_top$model_name[index],
         .data$species_display == tbl_top$species_display[index]
       ) |>
         dplyr::mutate(
@@ -279,7 +279,7 @@ evals_table <- function(tbl, user_role) {
       div(
         # fmt: skip
         style = paste0(
-          "margin-left:", deployment_width * 1.2, "px;",
+          "margin-left:", model_width * 1.2, "px;",
           "margin-bottom: 20px"),
         reactable::reactable(
           comp,
@@ -349,22 +349,13 @@ evals_table <- function(tbl, user_role) {
           list(color = s, `font-style` = "italic")
         }
       ),
-      deployment_model_name = reactable::colDef(
-        name = "Deployment - Model",
+      model_name = reactable::colDef(
+        name = "Model",
         html = TRUE,
         minWidth = 200,
         maxWidth = 250,
-        class = "sdm-header",
-        grouped = reactable::JS(
-          "function(cellInfo, state) {
-        let [d, m] = cellInfo.value.split('---');
-
-        d = `<span style = 'font-weight:600'>${d}</span>`
-        m = `<div style = 'padding-left:20px; font-size:0.75rem'>${m}</div>`
-
-      return `${d}<br>${m}`
-      }"
-        )
+        style = list(fontWeight = 600),
+        class = "sdm-header"
       ),
       evaluation_create_user_name = reactable::colDef(
         name = "Evaluator",

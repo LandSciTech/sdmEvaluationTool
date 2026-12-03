@@ -303,7 +303,7 @@ prep_questions <- function(
     # Get any existing evaluations
     e <- prep_evaluations(
       deployment_id = deployment_id,
-      user_id = user_id
+      user_ids = user_id
     ) |>
       tidyr::unnest("answers") |>
       dplyr::select(dplyr::any_of(c(
