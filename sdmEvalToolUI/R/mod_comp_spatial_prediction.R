@@ -50,11 +50,10 @@ mod_comp_spatial_prediction_ui <- function(
 #'
 #' @param id Module ID
 #' @param parent_id Parent tab ID (used to identify which tab is active)
-#' @param deployment_id Deployment ID. Required for subunits.
+#' @param subunits Spatial Data frame. Deployment subunits.
 #' @param model_id Model ID
 #' @param species_id Species ID
 #' @param spatial_selection Spatial selection. Required for spatial evaluations
-#' @param spatial_ids Spatial IDs. Required for spatial evaluations.
 #' @param map_views List. List of reactiveVals `active_tab`, `set_by` and
 #'   `view` (list with zoom and lat/lon).
 #'
@@ -64,11 +63,10 @@ mod_comp_spatial_prediction_ui <- function(
 mod_comp_spatial_prediction_server <- function(
   id = "comp_spatial_prediction",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   species_id,
   spatial_selection,
-  spatial_ids,
   map_views
 ) {
   stopifnot(is.reactive(model_id))
@@ -90,10 +88,6 @@ mod_comp_spatial_prediction_server <- function(
       spatial_prediction_prep(model_id(), species_id())
     })
 
-    subunits <- reactive({
-      deployment_subunits_prep(deployment_id)
-    })
-
     output$map <- leaflet::renderLeaflet({
       validate_ids(
         model_id = model_id(),
@@ -101,7 +95,7 @@ mod_comp_spatial_prediction_server <- function(
       )
       spatial_prediction_map(
         spatial_prediction(),
-        subunits(),
+        subunits,
         ns = session$ns
       ) |>
         set_view(map_views, tab = parent_id)
@@ -122,16 +116,11 @@ mod_comp_spatial_prediction_server <- function(
 
     mod_utils_map_selections_server(
       "select",
-      data = subunits,
+      data_sf = subunits,
       spatial_selection,
       interactions,
       parent_session = session
     )
-
-    # Return ---------------------
-    observe({
-      spatial_ids(subunits()$id)
-    })
   })
 }
 

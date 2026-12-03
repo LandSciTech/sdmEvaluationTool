@@ -7,7 +7,7 @@
 mod_comp_template_spatial_server(
   id = "comp_template_spatial",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   species_id,
   spatial_selection,
@@ -20,7 +20,7 @@ mod_comp_template_spatial_server(
 
 \item{parent_id}{ID of the parent module, corresponds to the tab.}
 
-\item{deployment_id}{Deployment ID. Required for subunits.}
+\item{subunits}{Spatial Data frame. Deployment subunits.}
 
 \item{model_id}{Model ID}
 

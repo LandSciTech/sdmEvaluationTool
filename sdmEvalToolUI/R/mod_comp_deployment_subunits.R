@@ -53,11 +53,10 @@ mod_comp_deployment_subunits_ui <- function(
 #'
 #' @param id Module ID
 #' @param parent_id Parent tab ID (used to identify which tab is active)
-#' @param deployment_id Deployment ID
+#' @param subunits Spatial Data frame. Deployment subunits.
 #' @param model_id Model ID
 #' @param species_id Species ID
 #' @param spatial_selection Spatial selection
-#' @param spatial_ids Spatial IDs
 #' @param map_views List. List of reactiveVals `active_tab`, `set_by` and
 #'   `view` (list with zoom and lat/lon).
 #'
@@ -67,11 +66,10 @@ mod_comp_deployment_subunits_ui <- function(
 mod_comp_deployment_subunits_server <- function(
   id = "comp_summary",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   species_id,
   spatial_selection,
-  spatial_ids,
   map_views
 ) {
   moduleServer(id, function(input, output, session) {
@@ -84,11 +82,6 @@ mod_comp_deployment_subunits_server <- function(
 
     # Map --------------------------------------------------------------------
 
-    # Subunits only
-    subunits <- reactive({
-      deployment_subunits_prep(deployment_id)
-    })
-
     # Output leaflet map
     output$map <- leaflet::renderLeaflet({
       # Create sensible messages if missing
@@ -98,12 +91,11 @@ mod_comp_deployment_subunits_server <- function(
       )
       # Create map
       deployment_subunits_map(
-        subunits(),
+        subunits,
         ns = session$ns
       ) |>
         set_view(map_views, tab = parent_id)
-    }) |>
-      bindEvent(subunits())
+    })
 
     # Synchronize map views ------------------------------------------------
     mod_utils_map_sync_server(
@@ -120,19 +112,11 @@ mod_comp_deployment_subunits_server <- function(
 
     mod_utils_map_selections_server(
       "select",
-      data = subunits,
+      data_sf = subunits,
       spatial_selection, # reactiveVal which holds the current selection
       interactions, # reactiveVal which notes clicks etc.
       parent_session = session
     )
-
-    # Return ---------------------
-    observe({
-      # TEMPLATE:  Update the reactiveVal with available spatial ids,
-      # used by evaluations module to offer map unit ids in the selectors.
-      # Should not change unless NOT selecting by subunits.
-      spatial_ids(subunits()$id)
-    })
   })
 }
 

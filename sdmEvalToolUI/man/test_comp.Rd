@@ -6,7 +6,7 @@
 \usage{
 test_comp(
   module,
-  use = c("parent_id", "deployment_id", "model_id", "species_id", "spatial_ids",
+  use = c("parent_id", "subunits", "model_id", "species_id", "spatial_ids",
     "spatial_selection", "map_views"),
   deployment_id = "deployment1",
   model_id = "bam_v5_can71",

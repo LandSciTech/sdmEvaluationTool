@@ -56,7 +56,7 @@ mod_page_template_spatial_ui <- function(
 #' @param id Shiny module ID. NOTE for pages this should match a value in the
 #' tabs argument of sdm_tool().f
 #' @param ... Additional arguments passed via expand_dots including
-#' `deployment_id`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
+#' `deployment_id`, `subunits`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
 #' `map_views`. See [sdm_tool()] which programmatically calls all module pages.
 #'
 #' @returns Server function for Shiny module
@@ -80,10 +80,6 @@ mod_page_template_spatial_server <- function(id = "template_spatial", ...) {
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
 
   moduleServer(id, function(input, output, session) {
-    # TEMPLATE: For Pages with spatial components,
-    #   Placeholder reactiveVal until map created
-    spatial_ids <- reactiveVal(NULL)
-
     # TEMPLATE: Prepare the evaluation questions
     #  The evaluation side bar is on the level of the page
     # NOTE: In our example there will be no questions because there are no
@@ -96,11 +92,10 @@ mod_page_template_spatial_server <- function(id = "template_spatial", ...) {
       deployment_id = deployment_id,
       model_id = model_id,
       species_id = species_id,
+      spatial_ids = subunits$id, # TEMPLATE: This is required for pages with spatial components
       opts = opts,
       abandoned = abandoned,
-      unsaved = unsaved,
-      # TEMPLATE: These are required for pages with spatial components
-      spatial_ids = spatial_ids
+      unsaved = unsaved
     )
 
     # Non-spatial Component
@@ -115,11 +110,10 @@ mod_page_template_spatial_server <- function(id = "template_spatial", ...) {
     mod_comp_template_spatial_server(
       "template_spatial",
       parent_id = id, # Proxy for tab id as the page id is always the name of the tab
-      deployment_id = deployment_id, # Require deployment_id for subunits on maps
+      subunits = subunits, # Deployment subunits shown on maps
       model_id = model_id,
       species_id = species_id,
       spatial_selection = spatial_selection,
-      spatial_ids = spatial_ids, #reactiveVal to update in module which is referred to by the evaluations module to create lists of ids to select
       map_views = map_views # Tracks the views of each map by tab as well as the currently active tab ("active_tab") and the tab maps should be synchronizing to ("set_by").
     )
   })

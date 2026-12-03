@@ -7,7 +7,7 @@
 mod_comp_deployment_subunits_server(
   id = "comp_summary",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   species_id,
   spatial_selection,
@@ -20,7 +20,7 @@ mod_comp_deployment_subunits_server(
 
 \item{parent_id}{Parent tab ID (used to identify which tab is active)}
 
-\item{deployment_id}{Deployment ID}
+\item{subunits}{Spatial Data frame. Deployment subunits.}
 
 \item{model_id}{Model ID}
 

@@ -72,6 +72,9 @@ sdm_tool <- function(
   # Catches automatic assignment if necessary
   deployment_id <- details$deployment_id
 
+  # Deployment subunits (static, used by all spatial components)
+  subunits <- deployment_subunits_prep(deployment_id)
+
   # Set language
   # Note: setting lang globally might impact users outside of the current user session
   set_options(lang = lang)
@@ -533,6 +536,7 @@ sdm_tool <- function(
     for (t in pages_server) {
       t(
         deployment_id = deployment_id,
+        subunits = subunits,
         model_id = reactive(input$model_id),
         species_id = reactive(input$species_id),
         opts = opts,
