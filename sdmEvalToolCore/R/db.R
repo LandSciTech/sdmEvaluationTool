@@ -119,7 +119,7 @@ db_read_user_info <- function(con, user_id, deployment_id) {
     dplyr::filter(.data$user_id == .env$user_id) |>
     dplyr::collect() |>
     dplyr::mutate(admin = as.logical(.data$admin))
-  if (nrow(tbl_user) < 0L) {
+  if (nrow(tbl_user) == 0L) {
     stop("User ", sQuote(user_id), " unknown.")
   }
   # user roles
