@@ -40,6 +40,7 @@ Launch the SDM Evaluation Tool Shiny Application
 }
 \examples{
 \dontshow{if (have_data()) withAutoprint(\{ # examplesIf}
-sdm_tool()
+sdm_tool(user = "testuser", deployment_id = "deployment1")
+sdm_tool(user = "testmodeler", deployment_id = "deployment1")
 \dontshow{\}) # examplesIf}
 }

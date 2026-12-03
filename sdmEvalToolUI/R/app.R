@@ -15,7 +15,8 @@
 #'
 #' @export
 #' @examplesIf have_data()
-#' sdm_tool()
+#' sdm_tool(user = "testuser", deployment_id = "deployment1")
+#' sdm_tool(user = "testmodeler", deployment_id = "deployment1")
 
 sdm_tool <- function(
   user = NULL,
@@ -60,7 +61,7 @@ sdm_tool <- function(
     stop(
       "Multiple deployment options but no deployment specified. ",
       "Please select a Deployment.",
-      call. = FALSEs
+      call. = FALSE
     )
   }
 
