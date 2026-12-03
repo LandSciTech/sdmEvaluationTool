@@ -43,7 +43,7 @@ mod_page_summary_ui <- function(
 #'
 #' @param id Shiny module ID
 #' @param ... Additional arguments passed via expand_dots including
-#' `deployment_id`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
+#' `deployment_id`, `subunits`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
 #' `map_views`. See [sdm_tool()] which programmatically calls all module pages.
 #'
 #' @returns Server function for Shiny module
@@ -52,7 +52,6 @@ mod_page_summary_ui <- function(
 
 mod_page_summary_server <- function(id = "summary", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
@@ -61,9 +60,6 @@ mod_page_summary_server <- function(id = "summary", ...) {
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
 
   moduleServer(id, function(input, output, session) {
-    # Placeholder reactiveVal until map created
-    spatial_ids <- reactiveVal(NULL)
-
     # Prepare the evaluation questions
     spatial_selection <- mod_utils_evaluations_server(
       "eval",
@@ -71,20 +67,19 @@ mod_page_summary_server <- function(id = "summary", ...) {
       deployment_id = deployment_id,
       model_id = model_id,
       species_id = species_id,
+      spatial_ids = subunits$id,
       opts = opts,
       abandoned = abandoned,
-      unsaved = unsaved,
-      spatial_ids = spatial_ids
+      unsaved = unsaved
     )
 
     mod_comp_deployment_subunits_server(
       "deployment_subunits",
       parent_id = id,
-      deployment_id = deployment_id,
+      subunits = subunits,
       model_id = model_id,
       species_id = species_id,
       spatial_selection = spatial_selection,
-      spatial_ids = spatial_ids, #reactiveVal with selectatable spatial units
       map_views = map_views
     )
   })

@@ -1,21 +1,27 @@
 #' Launch the SDM Evaluation Tool Shiny Application
 #'
+#' @param user Character. User ID. Placeholder for now, used for testing.
+#' @param user_db A data frame with credentials data or path to SQLite
+#'   database created with [shinymanager::create_db()].
+#' @param deployment_id Character. Deployment ID. If NULL and there is only one
+#'   available deployment for the user, that will be used. Otherwise will error.
 #' @param lang Character. Language of app; either `english` or `french`.
 #' @param options List. Shiny app options (passed to `options` in
-#' [shiny::shinyApp()].
+#'   [shiny::shinyApp()].
 #' @param tabs Character. List the tabs/pages that the UI should have.
-#' @param user Character. User id. Placeholder for now, used for testing.
-#' @param user_db A data frame with credentials data or path to SQLite
-#' database created with [shinymanager::create_db()].
 #' @param ... Other arguments passed to [shiny::shinyApp()].
 #'
 #' @returns A Shiny app object. Launched in browser/viewer if interactive.
 #'
 #' @export
 #' @examplesIf have_data()
-#' sdm_tool()
+#' sdm_tool(user = "testuser", deployment_id = "deployment1")
+#' sdm_tool(user = "testmodeler", deployment_id = "deployment1")
 
 sdm_tool <- function(
+  user = NULL,
+  user_db = NULL,
+  deployment_id = NULL,
   lang = "english",
   options = list(host = "0.0.0.0", port = 7405),
   tabs = c(
@@ -26,8 +32,6 @@ sdm_tool <- function(
     "model",
     "summary"
   ),
-  user = NULL,
-  user_db = NULL,
   ...
 ) {
   # Pages - Names become pretty Tab names, values are ids used for navigation (input$sdm)
@@ -45,6 +49,31 @@ sdm_tool <- function(
   }
   tabs <- match.arg(tabs, names(page_options), several.ok = TRUE)
   page_options <- page_options[match(tabs, names(page_options))]
+
+  # Deployment details -------------------------------------------------------
+  con <- withr::local_db_connection(db_connect_check())
+  details <- dplyr::tbl(con, "deployments") |>
+    dplyr::collect()
+
+  if (!is.null(deployment_id)) {
+    details <- dplyr::filter(details, .data$deployment_id == .env$deployment_id)
+  } else if (nrow(details) > 1L) {
+    stop(
+      "Multiple deployment options but no deployment specified. ",
+      "Please select a Deployment.",
+      call. = FALSE
+    )
+  }
+
+  if (nrow(details) == 0L) {
+    stop("Invalid deployment_id", call. = FALSE)
+  }
+
+  # Catches automatic assignment if necessary
+  deployment_id <- details$deployment_id
+
+  # Deployment subunits (static, used by all spatial components)
+  subunits <- deployment_subunits_prep(deployment_id)
 
   # Set language
   # Note: setting lang globally might impact users outside of the current user session
@@ -142,8 +171,8 @@ sdm_tool <- function(
     # Holds inputs to be updated by sdm_update_selector()
     update_inputs <- reactiveVal(NULL)
 
-    # Updates Deployment/Model/Species selectors
-    #  created locally in order to have access to input & session directly
+    # Updates Model/Species selectors
+    #  Fun created locally in order to have access to input & session directly
     sdm_update_selector <- function(
       type,
       required,
@@ -194,13 +223,25 @@ sdm_tool <- function(
     })
 
     user_roles <- reactive({
-      dplyr::filter(
+      r <- dplyr::filter(
         users,
         .data$user_id == user_id(),
-        .data$user_roles != "admin"
-      ) |>
-        dplyr::pull(.data$user_roles) |>
-        unique()
+        .data$user_roles != "admin",
+        .data$deployment_id == .env$deployment_id
+      )
+
+      if (nrow(r) == 0) {
+        stop(
+          "No user roles for user '",
+          user_id(),
+          "' and deployment ID '",
+          deployment_id,
+          "'",
+          call. = FALSE
+        )
+      }
+
+      unique(dplyr::pull(r, .data$user_roles))
     })
 
     user_admin <- reactive({
@@ -253,11 +294,7 @@ sdm_tool <- function(
     # CLEANUP: Similar to mod_utils_evaluations_server... could be merged?
     observe({
       # Disable Abandon review if no review selected
-      shinyjs::toggleState(
-        "abandon",
-        condition = isTruthy(input$deployment_id) &
-          isTruthy(input$model_id)
-      )
+      shinyjs::toggleState("abandon", condition = isTruthy(input$model_id))
     })
 
     observe({
@@ -274,7 +311,7 @@ sdm_tool <- function(
       overview_update() # Trigger on an overview_update() to ensure questions are up-to-date after saving.
       q <- prep_questions(
         "app",
-        input$deployment_id,
+        deployment_id = deployment_id,
         input$model_id,
         input$species_id,
         user_id = user_id()
@@ -346,7 +383,7 @@ sdm_tool <- function(
       choices <- rlang::set_names(user_roles(), fmt_pretty(user_roles()))
       if (length(choices) > 1) {
         choices <- c("", choices)
-        names(choices)[1] <- glue::glue("Select a role")
+        names(choices)[1] <- "Select a role"
       }
 
       updateSelectInput(session, "user_role", choices = choices)
@@ -354,29 +391,10 @@ sdm_tool <- function(
 
     observe({
       sdm_update_selector(
-        type = "deployment",
+        type = "model",
         required = "user_role",
         choices = {
-          users |>
-            dplyr::filter(
-              .data$user_id == user_id(),
-              .data$user_roles == input$user_role
-            ) |>
-            dplyr::left_join(materials, by = "deployment_id") |>
-            named_ids(match = "deployment")
-        }
-      )
-    })
-
-    observe({
-      sdm_update_selector(
-        type = "model",
-        required = "deployment_id",
-        choices = {
-          dplyr::filter(
-            materials,
-            .data$deployment_id == input$deployment_id
-          ) |>
+          dplyr::filter(materials, .data$deployment_id == .env$deployment_id) |>
             named_ids(match = "model")
         }
       )
@@ -389,7 +407,7 @@ sdm_tool <- function(
         choices = {
           dplyr::filter(
             materials,
-            .data$deployment_id == input$deployment_id,
+            .data$deployment_id == .env$deployment_id,
             .data$model_id == input$model_id,
             !is.na(species_id) # Avoid "Model" in species input choices
           ) |>
@@ -436,17 +454,6 @@ sdm_tool <- function(
     }) |>
       bindEvent(overview_inputs(), ignoreInit = TRUE)
 
-    # Deployment details -------------------------------------------------------
-    details <- reactive({
-      validate_ids(deployment_id = input$deployment_id)
-      con <- withr::local_db_connection(db_connect_check())
-      d <- dplyr::tbl(con, "deployments") |>
-        dplyr::collect() |>
-        dplyr::filter(.data$deployment_id == input$deployment_id)
-
-      d
-    })
-
     # Banner ---------------------------------------
     output$usecase <- renderUI({
       req(user_id())
@@ -465,11 +472,8 @@ sdm_tool <- function(
 
       if (!isTruthy(input$user_role)) {
         out <- "- Please select a Role"
-      } else if (!isTruthy(input$deployment_id)) {
-        out <- "- Please select a Deployment"
-      } else if (is_ready(details)) {
-        d <- details()
-        d <- jsonlite::fromJSON(d$deployment_settings)
+      } else {
+        d <- jsonlite::fromJSON(details$deployment_settings)
         d <- d$use_case[[stringr::str_which(lang(), names(d$use_case))]]
         d <- unlist(d)
         out <- tagList(
@@ -515,7 +519,7 @@ sdm_tool <- function(
     mod_utils_details_server(details = details)
 
     mod_page_overview_server(
-      deployment_id = reactive(input$deployment_id),
+      deployment_id = deployment_id,
       model_id = reactive(input$model_id),
       species_id = reactive(input$species_id),
       opts = opts,
@@ -531,7 +535,8 @@ sdm_tool <- function(
 
     for (t in pages_server) {
       t(
-        deployment_id = reactive(input$deployment_id),
+        deployment_id = deployment_id,
+        subunits = subunits,
         model_id = reactive(input$model_id),
         species_id = reactive(input$species_id),
         opts = opts,
@@ -780,17 +785,6 @@ sdm_inputs <- function(users) {
   # IDEA: Add tool tips with model/deployment descriptions on hover?
   # Or other details somewhere?
   list(
-    nav_item(
-      div(
-        id = "div_id",
-        shinyjs::disabled(selectInput(
-          "deployment_id",
-          width = 250,
-          label = NULL,
-          choices = c("Deployment" = "")
-        ))
-      )
-    ),
     nav_item(
       div(
         id = "div_id",

@@ -44,7 +44,7 @@ test_page <- function(
   if (module == "mod_page_overview") {
     server <- function(input, output, session) {
       mod_page_overview_server(
-        deployment_id = reactive(deployment_id),
+        deployment_id = deployment_id,
         model_id = reactive(model_id),
         species_id = reactive(species_id),
         opts = purrr::map(opts, \(o) reactive(force(o))),
@@ -57,13 +57,14 @@ test_page <- function(
   } else {
     server <- function(input, output, session) {
       get(paste0(module, "_server"))(
-        deployment_id = reactive(deployment_id),
+        deployment_id = deployment_id,
+        subunits = deployment_subunits_prep(deployment_id),
         model_id = reactive(model_id),
         species_id = reactive(species_id),
         opts = purrr::map(opts, \(o) reactive(force(o))),
         abandoned = reactiveVal(FALSE),
         unsaved = reactiveVal(FALSE),
-        map_views = purrr::map(map_views, \(m) reactive(force(m))),
+        map_views = purrr::map(map_views, \(m) reactive(force(m)))
       )
     }
   }
@@ -92,17 +93,15 @@ test_comp <- function(
   module,
   use = c(
     "parent_id",
-    "deployment_id",
+    "subunits",
     "model_id",
     "species_id",
-    "spatial_ids",
     "spatial_selection",
     "map_views"
   ),
   deployment_id = "deployment1",
   model_id = "bam_v5_can71",
   species_id = "BBWO",
-  spatial_ids = NULL,
   spatial_selection = list(show_clicked = NULL, show_spatial_ids = NULL),
   map_views = list(active_tab = NULL, set_by = NULL, view = NULL)
 ) {
@@ -116,10 +115,11 @@ test_comp <- function(
 
   u <- list(
     "parent_id" = "test",
-    "deployment_id" = reactive(deployment_id),
+    "subunits" = if ("subunits" %in% use) {
+      deployment_subunits_prep(deployment_id)
+    },
     "model_id" = reactive(model_id),
     "species_id" = reactive(species_id),
-    "spatial_ids" = reactiveVal(spatial_ids),
     "spatial_selection" = purrr::map(spatial_selection, \(s) {
       reactive(force(s))
     }),

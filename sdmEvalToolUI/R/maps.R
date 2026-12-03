@@ -19,25 +19,26 @@ base_map <- function(ns = identity) {
   button_id <- ns("clear_selection")
   layers_id <- ns("layers_visible")
 
-  leaflet::leaflet() |>
+  m <- leaflet::leaflet() |>
     leaflet::addTiles(
       urlTemplate = "http://mt0.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&s=Ga",
       group = "Google",
       options = leaflet::providerTileOptions(zIndex = 200)
-    ) |>
-    leaflet::addTiles(
-      urlTemplate = sprintf(
-        "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=%s",
-        Sys.getenv("CARTODB_KEY")
-      ),
-      group = "CartoDB",
-      options = leaflet::providerTileOptions(zIndex = 200)
-    ) |>
-    # leaflet::addProviderTiles(
-    #   provider = "CartoDB.Positron",
-    #   group = "CartoDB",
-    #   options = leaflet::providerTileOptions(zIndex = 200)
-    # ) |>
+    )
+
+  if (have_cartoDB_key()) {
+    m <- m |>
+      leaflet::addTiles(
+        urlTemplate = sprintf(
+          "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=%s",
+          Sys.getenv("CARTODB_KEY")
+        ),
+        group = "CartoDB",
+        options = leaflet::providerTileOptions(zIndex = 200)
+      )
+  }
+
+  m <- m |>
     leaflet::addProviderTiles(
       provider = "OpenStreetMap",
       group = "Open Street Map",
@@ -153,7 +154,7 @@ add_subunits <- function(
       color = pal(subunits[[colour_by]]),
       fillOpacity = 0,
       fillColor = pal(subunits[[colour_by]]),
-      layerId = ~id,
+      layerId = ~id
     )
 }
 
@@ -334,7 +335,7 @@ add_control <- function(map, groups = character(0)) {
 
   map <- map |>
     leaflet::addLayersControl(
-      baseGroups = if (nzchar(Sys.getenv("CARTODB_KEY"))) {
+      baseGroups = if (have_cartoDB_key()) {
         c("Open Street Map", "CartoDB", "ESRI", "Google")
       } else {
         c("Open Street Map", "ESRI", "Google")

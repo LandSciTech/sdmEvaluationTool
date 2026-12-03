@@ -1,6 +1,6 @@
 #' Fetch and format submitted evaluations
 #'
-#' @param user_id Character. User ID.
+#' @param user_ids Character. User ID(s).
 #' @param deployment_id Character. Deployment ID
 #'
 #' @returns Data frame of evaluation details
@@ -9,13 +9,13 @@
 #' @examplesIf have_data()
 #' prep_evaluations("testuser") # Returns 0 rows if no evaluations
 
-prep_evaluations <- function(user_id, deployment_id = NULL) {
+prep_evaluations <- function(user_ids, deployment_id = NULL) {
   con <- withr::local_db_connection(db_connect_check())
 
   db_read_evaluations(
     con,
     deployment_id = deployment_id,
-    user_id = user_id
+    user_id = user_ids
   ) |>
     dplyr::mutate(
       answers = purrr::map(.data$evaluation_body, evals_extract),
@@ -221,22 +221,23 @@ response_to_json <- function(component_id, questions, input_list) {
   jsonlite::toJSON(evaluation_body, auto_unbox = TRUE)
 }
 
-#' Get Evaluation Details for User
+#' Get Evaluation Details for table display
 #'
 #' Retrieves evaluation details for a specific user based on their
 #' role. For modelers, shows all evaluations across users for their deployments.
 #' For evaluators, shows only their own evaluations. Returns a data frame with
 #' deployment, model, species, component, and completion information.
 #'
+#' Assumes that the user has the assigned role for this deployment (checked earlier).
+#'
 #' This is used by the 'overview'/'summary'/'index' page.
 #'
 #' @param user_id Character string. User identifier
 #' @param user_role Character string. User role ("modeler" or "evaluator")
+#' @param deployment_id Character string. Deployment ID
 #'
 #' @returns Data frame with columns:
-#'   - `deployment_model_name`
 #'   - `evaluation_create_user_name`
-#'   - `deployment_name`
 #'   - `model_name`
 #'   - `species_display`
 #'   - `component_name`
@@ -248,49 +249,113 @@ response_to_json <- function(component_id, questions, input_list) {
 #'
 #' @export
 #' @examplesIf have_data()
-#' evals_details("testuser", "evaluator")
-#' evals_details("testuser", "modeler")
+#' evals_table_prep("testuser", "evaluator", "deployment1")
+#' evals_table_prep("testuser", "modeler", "deployment2")
 
-evals_details <- function(user_id, user_role) {
+evals_table_prep <- function(user_id, user_role, deployment_id) {
   con <- withr::local_db_connection(db_connect_check())
   validate(need(
     user_role %in% c("modeler", "evaluator"),
     "Overview table only relevant for modelers and evaluators"
   ))
 
-  # Deployment details we're working with
-  deployments <- dplyr::tbl(con, "access") |>
-    dplyr::collect() |>
-    dplyr::mutate(
-      modeler = stringr::str_detect(.data$user_roles, "modeler"),
-      evaluator = stringr::str_detect(.data$user_roles, "evaluator")
-    )
-  deployment_ids <- deployments |>
-    dplyr::filter(
-      .data$user_id == .env$user_id,
-      stringr::str_detect(.data$user_roles, .env$user_role)
-    ) |>
-    dplyr::pull(.data$deployment_id)
+  # Deployment we're working with
+  access <- stringr::str_detect(
+    user_role,
+    db_read_user_info(con, user_id, deployment_id)$user_roles
+  )
 
-  if (user_role == "modeler") {
-    deploy_user <- user_id
-    # Which users expected to have evaluations a modeler would check progress on?
-    eval_user <- deployments |>
-      dplyr::filter(
-        .data$deployment_id %in% .env$deployment_ids,
-        stringr::str_detect(.data$user_roles, "evaluator")
-      ) |>
-      dplyr::pull(.data$user_id) |>
-      unique() # In case users with multiple deployments
-  } else if (user_role == "evaluator") {
-    # Don't care who the deployer/modeller is when looking at own evaluations
-    deploy_user <- NULL
-    eval_user <- user_id
+  if (!access) {
+    message(
+      "No access to '",
+      deployment_id,
+      "' for '",
+      user_id,
+      "' in the role of '",
+      user_role,
+      "'"
+    )
+    return(data.frame())
   }
 
-  eval_expect <- db_read_deployment_materials(
+  if (user_role == "modeler") {
+    # If deployer/modeller, look at evaluators of this deployment
+    deploy_user <- user_id
+    eval_users <- dplyr::tbl(con, "access") |>
+      dplyr::filter(.data$deployment_id == .env$deployment_id) |>
+      dplyr::collect() |>
+      dplyr::filter(stringr::str_detect(.data$user_roles, "evaluator")) |>
+      dplyr::pull(.data$user_id)
+    if (length(eval_users) == 0) return(data.frame())
+  } else if (user_role == "evaluator") {
+    # If user, looking at personal evaluations, deployer/modeller doesn't matter
+    deploy_user <- NULL
+    eval_users <- user_id
+  }
+
+  # Evaluation specifics
+  evals <- evals_details(deployment_id, eval_users)
+
+  if (nrow(evals) == 0) {
+    return(data.frame())
+  }
+
+  # Evaluation formatting
+  evals <- evals_formatted(evals)
+
+  evals
+}
+
+evals_details <- function(deployment_id, eval_users) {
+  # Expected evaluations for each user
+  eval_expect <- evals_expected(deployment_id, eval_users)
+
+  # Actual evaluations for each user
+  eval_complete <- evals_completed(eval_expect, eval_users)
+
+  # Collect evaluation details
+  e <- dplyr::full_join(
+    eval_expect,
+    eval_complete,
+    by = c(
+      "evaluation_create_user",
+      "deployment_id",
+      "material_id"
+    ),
+    suffix = c("", ".eval")
+  ) |>
+    # Fill in missing where evalutions incomplete
+    dplyr::mutate(
+      species_id = tidyr::replace_na(.data$species_id, "ALL"),
+      n_q_complete = tidyr::replace_na(.data$n_q_complete, 0),
+      # For totals, use recorded evaluations if available
+      n_q = dplyr::if_else(!is.na(.data$n_q.eval), .data$n_q.eval, .data$n_q)
+    )
+
+  # Check if abandoned
+  e <- e |>
+    dplyr::mutate(
+      abandoned = any(.data$abandoned, na.rm = TRUE),
+      .by = c("deployment_id", "model_id", "species_id")
+    )
+
+  # Ensure the expected number of questions matches completed (if present)
+  check_q_mismatch(e$n_q, e$n_q.eval)
+
+  # Clean up
+  e <- e |>
+    dplyr::select(-"n_q.eval") |>
+    dplyr::filter(.data$component_id != "app")
+
+  e
+}
+
+evals_expected <- function(deployment_id, user_ids) {
+  con <- withr::local_db_connection(db_connect_check())
+
+  e <- db_read_deployment_materials(
     con,
-    deployment_id = deployment_ids
+    deployment_id = deployment_id
   ) |>
     dplyr::select(
       "deployment_id",
@@ -301,100 +366,69 @@ evals_details <- function(user_id, user_role) {
       "component_id"
     )
 
-  # Add in model level 'app' materials
-  # (not really materials but to capture app abandon questions)
-  app_material <- eval_expect |>
-    dplyr::filter(is.na(species_id)) |>
-    dplyr::mutate(
-      component_id = "app",
-      material_id = paste0(.data$model_id, "_ALL_app")
-    ) |>
-    dplyr::distinct()
-
-  eval_expect <- dplyr::bind_rows(eval_expect, app_material)
-
-  if (nrow(eval_expect) == 0) {
+  # Skip if no deployment materials
+  if (nrow(e) == 0) {
     return(data.frame())
   }
 
-  # Add 'app' level components
-  eval_app <- eval_expect |>
-    dplyr::filter(!is.na(.data$species_id)) |>
-    dplyr::mutate(
-      component_id = "app",
-      material_id = glue::glue("{model_id}_{species_id}_{component_id}")
-    ) |>
-    dplyr::distinct()
+  # Add 'app' level components and model-level 'app' materials
+  # Required to get abandoned and to match completed
+  e <- dplyr::bind_rows(
+    e,
+    dummy_material(e, "{model_id}__ALL_app"), # Abandon buttoner
+    dummy_material(e, "{model_id}_{species_id}_{component_id}") # App-level comments
+  )
 
-  eval_expect <- dplyr::bind_rows(eval_expect, eval_app) |>
-    dplyr::mutate(evaluation_create_user = .env$eval_user)
-
-  eval_questions <- eval_expect |>
+  # Add questions numbers expected
+  q <- e |>
     dplyr::select("deployment_id", "component_id") |>
     dplyr::distinct() |>
     dplyr::mutate(
-      n_q = purrr::map2(
+      n_q = purrr::map2_int(
         .data$deployment_id,
         .data$component_id,
-        fetch_questions
-      ),
-      n_q = purrr::map_int(.data$n_q, nrow)
+        \(d, c) fetch_questions(d, c) |> nrow()
+      )
     )
 
-  eval_complete <- prep_evaluations(eval_user)
+  e <- dplyr::full_join(e, q, by = c("deployment_id", "component_id"))
 
-  # If first evaluation, grab details from expected questions and fill with placeholders
-  if (nrow(eval_complete) == 0) {
-    eval_complete <- eval_expect |>
+  # Expect these evaluations for each user
+  e <- tidyr::expand_grid(e, evaluation_create_user = user_ids)
+
+  e
+}
+
+evals_completed <- function(eval_expect, eval_users) {
+  e <- prep_evaluations(eval_users)
+
+  # If no evaluations, create placeholders
+  if (nrow(e) == 0) {
+    e <- eval_expect |>
       dplyr::select(
         "deployment_id",
         "material_id",
-        "evaluation_create_user",
+        "evaluation_create_user"
       ) |>
       dplyr::mutate(abandoned = FALSE, n_q = NA, n_q_complete = 0)
   }
 
-  evals <- eval_expect |>
-    dplyr::full_join(
-      eval_questions,
-      by = c("deployment_id", "component_id")
-    ) |>
-    dplyr::full_join(
-      eval_complete,
-      by = c(
-        "evaluation_create_user",
-        "deployment_id",
-        "material_id"
-      ),
-      suffix = c("", ".eval")
-    ) |>
-    dplyr::mutate(
-      species_id = tidyr::replace_na(.data$species_id, "ALL"),
-      n_q_complete = tidyr::replace_na(.data$n_q_complete, 0),
-      # For totals, use recorded evaluations if available
-      n_q = dplyr::if_else(!is.na(.data$n_q.eval), .data$n_q.eval, .data$n_q)
-    )
+  e
+}
 
-  evals <- evals |>
-    dplyr::mutate(
-      abandoned = any(.data$abandoned, na.rm = TRUE),
-      .by = c("deployment_id", "model_id", "species_id")
-    )
-
-  # WAITING: Fix once database mismatch is corrected
-  # check_q_mismatch(evals$n_q, evals$n_q.eval)
-
+evals_formatted <- function(eval_details) {
+  # Users details
+  con <- withr::local_db_connection(db_connect_check())
+  u <- unique(eval_details$evaluation_create_user)
   user <- dplyr::tbl(con, "users") |>
-    dplyr::filter(.data$user_id %in% .env$eval_user) |>
+    dplyr::filter(.data$user_id %in% .env$u) |>
     dplyr::select(
       "evaluation_create_user" = "user_id",
       "evaluation_create_user_name" = "user_name"
     ) |>
     dplyr::collect()
 
-  evals <- evals |>
-    dplyr::select(-"n_q.eval") |>
-    dplyr::filter(.data$component_id != "app") |>
+  e <- eval_details |>
     dplyr::mutate(
       started = any(.data$n_q_complete > 0, na.rm = TRUE),
       completed = .data$n_q_complete == .data$n_q,
@@ -412,11 +446,6 @@ evals_details <- function(user_id, user_role) {
     dplyr::left_join(user, by = "evaluation_create_user") |>
     fmt_species() |>
     dplyr::mutate(
-      deployment_model_name = paste0(
-        .data$deployment_name,
-        "---",
-        .data$model_name
-      ),
       component_name = fmt_pretty(.data$component_id),
       # To sort "Model" to the top, add space
       species_display = stringr::str_replace(
@@ -427,10 +456,10 @@ evals_details <- function(user_id, user_role) {
     ) |>
     dplyr::mutate(
       model_abandoned = unique(.data$abandoned[.data$species_id == "ALL"]),
-      .by = "deployment_model_name"
+      .by = "model_name"
     ) |>
     dplyr::arrange(
-      .data$deployment_model_name,
+      .data$model_name,
       .data$evaluation_create_user_name,
       .data$species_display
     ) |>
@@ -440,9 +469,8 @@ evals_details <- function(user_id, user_role) {
       # , "species_id",
       #"evaluation_create_time", "evaluation_modify_user", "evaluation_modify_time",
       "abandoned", "model_abandoned",
-      "deployment_model_name",
       "evaluation_create_user_name",
-      "deployment_name", "model_name", "species_display", "component_name", 
+      "model_name", "species_display", "component_name", 
       "completed", "started", 
       "n_q_display", dplyr::starts_with("n_q"),     
 
@@ -450,15 +478,14 @@ evals_details <- function(user_id, user_role) {
       "deployment_id", "model_id", "species_id"      
     ) |>
     dplyr::arrange(
-      .data$deployment_model_name,
+      .data$model_name,
       .data$evaluation_create_user_name,
       .data$species_display,
       .data$component_name
     )
 
-  evals
+  e
 }
-
 
 #' Extract evaluations from JSON
 #'
@@ -485,6 +512,18 @@ evals_extract <- function(json) {
       response = purrr::map(.data$response, listify)
     )
 }
+
+dummy_material <- function(x, new_material_id) {
+  #TODO: Is this really required?
+  x |>
+    dplyr::filter(is.na(.data$species_id)) |>
+    dplyr::mutate(
+      component_id = "app",
+      material_id = glue::glue(new_material_id)
+    ) |>
+    dplyr::distinct()
+}
+
 
 #' Convert to list
 #'
