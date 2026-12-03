@@ -57,13 +57,20 @@ sdm_tool <- function(
 
   if (!is.null(deployment_id)) {
     details <- dplyr::filter(details, .data$deployment_id == .env$deployment_id)
-  } else if (nrow(details) > 1) {
+  } else if (nrow(details) > 1L) {
     stop(
       "Multiple deployment options but no deployment specified. ",
       "Please select a Deployment.",
       call. = FALSE
     )
   }
+
+  if (nrow(details) == 0L) {
+    stop("Invalid deployment_id", call. = FALSE)
+  }
+
+  # Catches automatic assignment if necessary
+  deployment_id <- details$deployment_id
 
   # Set language
   # Note: setting lang globally might impact users outside of the current user session
