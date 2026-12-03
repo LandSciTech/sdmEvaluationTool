@@ -129,7 +129,7 @@ db_read_user_info <- function(con, user_id, deployment_id) {
       .data$user_id == .env$user_id
     ) |>
     dplyr::collect()
-  if (nrow(tbl_access) < 0L) {
+  if (nrow(tbl_access) == 0L) {
     stop(
       "User ",
       sQuote(user_id),
