@@ -7,7 +7,7 @@
 evals_table(tbl, user_role)
 }
 \arguments{
-\item{tbl}{Data frame. Evaluation details from \code{evals_details()}}
+\item{tbl}{Data frame. Evaluation details from \code{evals_table_prep()}}
 
 \item{user_role}{Character. User role ("modeler", or "evaluator")}
 }
@@ -21,7 +21,7 @@ status.
 }
 \examples{
 \dontshow{if (have_data()) withAutoprint(\{ # examplesIf}
-tbl <- evals_details("testuser", "evaluator", "deployment1")
+tbl <- evals_table_prep("testuser", "evaluator", "deployment1")
 evals_table(tbl, "evaluator")
 \dontshow{\}) # examplesIf}
 }

@@ -380,7 +380,7 @@ sdm_tool <- function(
       choices <- rlang::set_names(user_roles(), fmt_pretty(user_roles()))
       if (length(choices) > 1) {
         choices <- c("", choices)
-        names(choices)[1] <- glue::glue("Select a role")
+        names(choices)[1] <- "Select a role"
       }
 
       updateSelectInput(session, "user_role", choices = choices)

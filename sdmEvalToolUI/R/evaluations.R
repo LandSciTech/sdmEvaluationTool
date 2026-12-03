@@ -15,7 +15,7 @@ prep_evaluations <- function(user_ids, deployment_id = NULL) {
   db_read_evaluations(
     con,
     deployment_id = deployment_id,
-    user_id = user_id
+    user_id = user_ids
   ) |>
     dplyr::mutate(
       answers = purrr::map(.data$evaluation_body, evals_extract),
@@ -275,7 +275,7 @@ evals_table_prep <- function(user_id, user_role, deployment_id) {
       user_role,
       "'"
     )
-    return(invisible(data.frame()))
+    return(data.frame())
   }
 
   if (user_role == "modeler") {

@@ -209,14 +209,14 @@ mod_page_overview_server <- function(id = "overview", ...) {
 #' evaluators. The table shows models, species, components, and their completion
 #' status.
 #'
-#' @param tbl Data frame. Evaluation details from `evals_details()`
+#' @param tbl Data frame. Evaluation details from `evals_table_prep()`
 #' @param user_role Character. User role ("modeler", or "evaluator")
 #'
 #' @returns A reactable table object
 #'
 #' @export
 #' @examplesIf have_data()
-#' tbl <- evals_details("testuser", "evaluator", "deployment1")
+#' tbl <- evals_table_prep("testuser", "evaluator", "deployment1")
 #' evals_table(tbl, "evaluator")
 
 evals_table <- function(tbl, user_role) {
