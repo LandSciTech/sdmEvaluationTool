@@ -6,7 +6,7 @@
 \usage{
 mod_utils_map_selections_server(
   id,
-  data,
+  data_sf,
   spatial_selection,
   interactions,
   parent_session = getDefaultReactiveDomain()
@@ -15,7 +15,7 @@ mod_utils_map_selections_server(
 \arguments{
 \item{id}{Character. Shiny module ID}
 
-\item{data}{Spatial Data frame. Data from which selections will be made.}
+\item{data_sf}{Spatial Data frame. Data from which selections will be made.}
 
 \item{spatial_selection}{List of \code{show_clicked} reactiveVal which indicates
 which show button was last clicked and \code{show_spatial_ids} which contains a

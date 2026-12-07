@@ -11,7 +11,6 @@ mod_comp_observations_server(
   model_id,
   species_id,
   spatial_selection,
-  spatial_ids,
   map_views
 )
 }
@@ -27,8 +26,6 @@ mod_comp_observations_server(
 \item{species_id}{Species ID}
 
 \item{spatial_selection}{Spatial selection}
-
-\item{spatial_ids}{Spatial IDs}
 
 \item{map_views}{List. List of reactiveVals \code{active_tab}, \code{set_by} and
 \code{view} (list with zoom and lat/lon).}
