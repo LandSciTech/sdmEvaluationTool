@@ -93,7 +93,8 @@ scaffold_table <- function(table_name) {
 #' models <- data.frame(
 #'     model_id = "bam_v5_can71",
 #'     model_name = "BAM v5 Can 71",
-#'     model_description = "BAM version 5 Canada model in BCR 71"
+#'     model_description = "BAM version 5 Canada model in BCR 71",
+#'     model_status = "published"
 #' )
 #' check_table(models, "models")
 #'

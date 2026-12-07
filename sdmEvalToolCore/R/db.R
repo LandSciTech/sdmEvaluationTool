@@ -455,7 +455,8 @@ db_create_tables <- function(
 #' models <- data.frame(
 #'     model_id = "bam_v5_can71",
 #'     model_name = "BAM v5 Can 71",
-#'     model_description = "BAM version 5 Canada model in BCR 71"
+#'     model_description = "BAM version 5 Canada model in BCR 71",
+#'     model_status = "published" 
 #' )
 #' db_write_table(con, "models", models, mode = "insert")
 #' db_disconnect(con)
