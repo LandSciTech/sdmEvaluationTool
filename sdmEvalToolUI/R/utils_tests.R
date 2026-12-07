@@ -152,3 +152,30 @@ skip_if_no_data <- function() {
     )
   }
 }
+
+local_test_db <- function(verbose = FALSE) {
+  fun <- sdmEvalToolCore::test_db
+  if (!verbose) {
+    suppressMessages(con <- fun())
+  } else {
+    con <- fun()
+  }
+
+  opts <- options(sdmevaltool.testing = TRUE, sdmevaltool.test_db = con)
+
+  # Reset options and disconnect
+  withr::defer_parent(options(opts))
+  withr::defer_parent(sdmEvalToolCore::db_disconnect(con))
+
+  con
+}
+
+#' Function to clean up interactive developer testing
+#'
+#' @noRd
+local_test_db_cleanup <- function() {
+  if (!is.null(options("sdmevaltool.test_db")[[1]])) {
+    sdmEvalToolCore::db_disconnect(options("sdmevaltool.test_db")[[1]])
+    options(sdmevaltool.testing = FALSE, sdmevaltool.test_db = NULL)
+  }
+}

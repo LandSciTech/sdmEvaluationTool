@@ -108,7 +108,8 @@ test_that("check_q_mismatch() handles edge cases", {
 
 # Test evals_expected() ---------------------------------------------------
 test_that("evals_expected()", {
-  skip_if_no_data()
+  local_test_db()
+
   expect_silent(e <- evals_expected("deployment1", "testuser"))
   expect_s3_class(e, "data.frame")
 
@@ -122,9 +123,9 @@ test_that("evals_expected()", {
 # Test evals_details() ----------------------------------------------------
 
 test_that("evals_details()", {
-  skip_if_no_data()
-  expect_silent(e <- evals_details("deployment1", "testuser"))
+  local_test_db()
 
+  expect_silent(e <- evals_details("deployment1", "testuser"))
   expect_s3_class(e, "data.frame")
 
   # Include model-level compoenents
@@ -136,16 +137,27 @@ test_that("evals_details()", {
 
 # save_evaluations / read_evaluations ---------------------------------------
 test_that("save/read evaluations", {
-  skip_if_no_data()
+  local_test_db()
+
+  testthat::local_mocked_bindings(
+    prep_materials = function(...) {
+      data.frame(
+        metadata_id = character(),
+        element = character(),
+        value = character()
+      )
+    }
+  )
+  inputs <- test_inputs(deployment_id = "deployment1", user_id = "testuser")
 
   # Expect circularity from questions to saved answers and back to loaded answers
-  expect_silent(q0 <- do.call(test_questions, test_inputs()))
+  expect_silent(q0 <- do.call(prep_questions, inputs))
   expect_silent(a <- test_input_evals(q0))
 
   expect_output(save_evaluations(q0, a, user_id = "testuser"))
 
   expect_silent(
-    q1 <- do.call(prep_questions, test_inputs()) |>
+    q1 <- do.call(prep_questions, inputs) |>
       evals_list()
   )
 
