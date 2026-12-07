@@ -306,6 +306,22 @@ evals_table_prep <- function(user_id, user_role, deployment_id) {
   evals
 }
 
+#' Collect evaluation details
+#'
+#' Fetches expected evaluations from the deployment materials and matches to
+#' answered evaluations in the database. Marks those specified as abandoned.
+#' Used to create the overview table (`evals_table_prep()`) as well as to run
+#' the logic behind the Abandoned button in the app.
+#'
+#' @param deployment_id Character. Deployment ID
+#' @param eval_users Character. User ID(s) to fetch evaluations for.
+#'
+#' @returns Data frame of expected and answered questions
+#'
+#' @noRd
+#' @examplesIf have_data()
+#' evals_details("deployment1", "testuser")
+
 evals_details <- function(deployment_id, eval_users) {
   # Expected evaluations for each user
   eval_expect <- evals_expected(deployment_id, eval_users)
@@ -326,7 +342,6 @@ evals_details <- function(deployment_id, eval_users) {
   ) |>
     # Fill in missing where evalutions incomplete
     dplyr::mutate(
-      species_id = tidyr::replace_na(.data$species_id, "ALL"),
       n_q_complete = tidyr::replace_na(.data$n_q_complete, 0),
       # For totals, use recorded evaluations if available
       n_q = dplyr::if_else(!is.na(.data$n_q.eval), .data$n_q.eval, .data$n_q)
@@ -364,7 +379,8 @@ evals_expected <- function(deployment_id, user_ids) {
       "species_id",
       dplyr::contains("name"),
       "component_id"
-    )
+    ) |>
+    dplyr::mutate(species_id = tidyr::replace_na(.data$species_id, "ALL"))
 
   # Skip if no deployment materials
   if (nrow(e) == 0) {
@@ -373,11 +389,8 @@ evals_expected <- function(deployment_id, user_ids) {
 
   # Add 'app' level components and model-level 'app' materials
   # Required to get abandoned and to match completed
-  e <- dplyr::bind_rows(
-    e,
-    dummy_material(e, "{model_id}__ALL_app"), # Abandon buttoner
-    dummy_material(e, "{model_id}_{species_id}_{component_id}") # App-level comments
-  )
+
+  e <- evals_app(e)
 
   # Add questions numbers expected
   q <- e |>
@@ -513,15 +526,15 @@ evals_extract <- function(json) {
     )
 }
 
-dummy_material <- function(x, new_material_id) {
-  #TODO: Is this really required?
-  x |>
-    dplyr::filter(is.na(.data$species_id)) |>
+evals_app <- function(x) {
+  app <- x |>
     dplyr::mutate(
       component_id = "app",
-      material_id = glue::glue(new_material_id)
+      material_id = glue::glue("{model_id}_{species_id}_{component_id}")
     ) |>
     dplyr::distinct()
+
+  dplyr::bind_rows(x, app)
 }
 
 

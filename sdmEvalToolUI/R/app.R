@@ -320,10 +320,11 @@ sdm_tool <- function(
 
     # Create Modals for Abandon
     observe({
+      # Create UI for modal contents
       ui <- ui_questions(questions_init(), width = "100%")
-
-      # Update button label as needed
+      # Update button label as model and species changed
       id <- questions_init()$question_id[1]
+
       observe({
         if (is.null(input[[id]])) {
           updateActionButton(
@@ -345,7 +346,7 @@ sdm_tool <- function(
           )
         }
       }) |>
-        bindEvent(input[[id]])
+        bindEvent(input[[id]], ignoreInit = TRUE)
 
       # Create Modal
       showModal(as_fill_carrier(modalDialog(
@@ -358,7 +359,7 @@ sdm_tool <- function(
         )
       )))
     }) |>
-      bindEvent(input$abandon)
+      bindEvent(input$abandon, ignoreInit = TRUE)
 
     # Save the Abandon questions
     observe({
