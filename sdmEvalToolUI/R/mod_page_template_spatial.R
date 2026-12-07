@@ -54,10 +54,11 @@ mod_page_template_spatial_ui <- function(
 #' Template Page Server
 #'
 #' @param id Shiny module ID. NOTE for pages this should match a value in the
-#' tabs argument of sdm_tool().f
+#'   tabs argument of sdm_tool().f
 #' @param ... Additional arguments passed via expand_dots including
-#' `deployment_id`, `subunits`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
-#' `map_views`. See [sdm_tool()] which programmatically calls all module pages.
+#'   `deployment_id`, `subunits`, `model_id`, `species_id`, `abandoned`,
+#'   `unsaved`, `opts`, `map_views`. See [sdm_tool()] which programmatically calls
+#'   all module pages.
 #'
 #' @returns Server function for Shiny module
 #'
@@ -66,7 +67,8 @@ mod_page_template_spatial_ui <- function(
 mod_page_template_spatial_server <- function(id = "template_spatial", ...) {
   expand_dots(...) # Turn `...` into arguments
 
-  # TEMPLATE: This section checks if all standard args are reactive
+  # TEMPLATE: This section checks if all standard reactive args are reactive.
+  # This excludes `deployment_id` and `subunits` which are static.
   # This also serves to remind the developer which args are passed from
   # the main app (in `app.R`) via `...`
   # It also includes `opts` which is a list of option-like reactives as well
@@ -76,6 +78,8 @@ mod_page_template_spatial_server <- function(id = "template_spatial", ...) {
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
   stopifnot(is.reactive(unsaved)) # reactiveVal
+  stopifnot(!is.null(deployment_id))
+  stopifnot(!is.null(subunits))
   purrr::walk(opts, \(o) stopifnot(is.reactive(o)))
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
 
