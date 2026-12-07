@@ -6,12 +6,11 @@
 \usage{
 test_comp(
   module,
-  use = c("parent_id", "subunits", "model_id", "species_id", "spatial_ids",
-    "spatial_selection", "map_views"),
+  use = c("parent_id", "subunits", "model_id", "species_id", "spatial_selection",
+    "map_views"),
   deployment_id = "deployment1",
   model_id = "bam_v5_can71",
   species_id = "BBWO",
-  spatial_ids = NULL,
   spatial_selection = list(show_clicked = NULL, show_spatial_ids = NULL),
   map_views = list(active_tab = NULL, set_by = NULL, view = NULL)
 )
@@ -27,12 +26,12 @@ test_comp(
 
 \item{species_id}{Character. Example Species ID.}
 
-\item{spatial_ids}{Character. Optional starting spatial ids.}
-
 \item{spatial_selection}{List. Optional starting spatial selection
 (\code{show_clicked} and \code{show_spatial_ids}).}
 
 \item{map_views}{List. Optional set map views for map synchronization.}
+
+\item{spatial_ids}{Character. Optional starting spatial ids.}
 }
 \value{
 Shiny App
