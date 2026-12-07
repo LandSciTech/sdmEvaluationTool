@@ -15,10 +15,20 @@ validate_db <- function(dbname) {
 #' @param dbname DB name.
 #' @param ... Arguments passed to [DBI::dbConnect()].
 #'
-#' @returns A database connection.
+#' @returns A database connection. When `getOption("sdmevaltool.testing")` is
+#'   `TRUE`, this connects to the shared in-memory database in
+#'   `getOption("sdmevaltool.test_db")`, or creates one with [test_db()] if that
+#'   option is unset.
 #'
 #' @export
 db_connect_check <- function(dbname = NULL, ...) {
+  if (isTRUE(getOption("sdmevaltool.testing", FALSE))) {
+    con <- getOption("sdmevaltool.test_db")
+    if (is.null(con)) {
+      return(test_db())
+    }
+    return(db_connect(attr(con, "test_dbname")))
+  }
   dbname <- dbname %||% db_path()
   validate_db(dbname)
   db_connect(dbname)

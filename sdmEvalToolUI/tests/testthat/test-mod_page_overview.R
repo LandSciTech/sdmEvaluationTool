@@ -1,7 +1,7 @@
 # Test evals_table_prep() ----------------------------------------------------
 
 test_that("evals_table_prep() requires valid user_role", {
-  skip_if_no_data()
+  local_test_db()
 
   expect_error(
     evals_table_prep("holden", "invalid_role", "deployment1"),
@@ -10,7 +10,7 @@ test_that("evals_table_prep() requires valid user_role", {
 })
 
 test_that("evals_table_prep() returns data frame with expected columns", {
-  skip_if_no_data()
+  local_test_db()
 
   # No evaluations (Modeler is not evaluator)
   expect_message(
@@ -63,7 +63,7 @@ test_that("evals_table_prep() returns data frame with expected columns", {
 # Test evals_table() ------------------------------------------------------
 
 test_that("evals_table() returns reactable", {
-  skip_if_no_data()
+  local_test_db()
 
   e <- evals_table_prep("testuser", "evaluator", "deployment1")
   expect_silent(evals_table(e, "evaluator")) |>
@@ -71,7 +71,7 @@ test_that("evals_table() returns reactable", {
 })
 
 test_that("evals_table() works for evaluator role", {
-  skip_if_no_data()
+  local_test_db()
 
   e <- evals_table_prep("testuser", "evaluator", "deployment1")
   expect_silent(evals_table(e, "evaluator")) |>
