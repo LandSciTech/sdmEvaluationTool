@@ -1,22 +1,29 @@
-test_that("evals_extract() parses JSON evaluation body", {
-  json <- test_evaluation_body()
-  e <- evals_extract(json)
+# Test evals_extract() ----------------------------------------------------
+test_that("evals_extract() parses JSON", {
+  e <- evals_extract(test_evaluation_body())
 
   expect_s3_class(e, "data.frame")
+  expect_equal(nrow(e), 7)
   expect_named(
     e,
-    c("question_id", "label", "values", "response", "abandoned")
+    c("question_id", "label", "values", "response", "abandoned"),
+    ignore.order = TRUE
   )
-  expect_true(nrow(e) > 0)
+
+  expect_snapshot_value(e$response, style = "json2")
 })
 
-test_that("evals_answered()", {
+# Test evals_answered() ---------------------------------------------------
+
+test_that("evals_answered() counts questions correctly", {
   a <- test_evaluation_body() |>
     evals_extract() |>
     evals_answered()
 
   expect_s3_class(a, "data.frame")
   expect_equal(a, data.frame(n_q = 6, n_q_complete = 3))
+  expect_equal(nrow(a), 1)
+  expect_named(a, c("n_q", "n_q_complete"), ignore.order = TRUE)
 
   a <- test_evaluation_body("model_fit_a") |>
     evals_extract() |>
@@ -33,18 +40,101 @@ test_that("evals_answered()", {
   expect_equal(a, data.frame(n_q = 6, n_q_complete = 2))
 })
 
-test_that("check_q_mismatch()", {
-  # No error on match
+test_that("evals_answered() handles none answered", {
+  a <- data.frame(
+    question_id = c("Q1_1_0", "Q2_2_0", "Q3_3_0"),
+    response = I(list(NULL, NULL, NULL))
+  ) |>
+    evals_answered()
+
+  expect_equal(a, data.frame(n_q = 3, n_q_complete = 0))
+})
+
+test_that("evals_answered() handles empty data", {
+  a <- data.frame(
+    question_id = character(0),
+    response = I(list())
+  ) |>
+    evals_answered()
+
+  expect_equal(a, data.frame(n_q = 0, n_q_complete = 0))
+})
+
+test_that("evals_answered() counts only truthy responses", {
+  a <- data.frame(
+    question_id = c("Q1_1_0", "Q2_2_0", "Q3_3_0", "Q4_4_0", "Q5_5_0", "Q6_6_0"),
+    response = I(list("Yes", "", 0, FALSE, 1, "answer"))
+  ) |>
+    evals_answered()
+
+  expect_equal(a, data.frame(n_q = 6, n_q_complete = 5))
+})
+
+# Test check_q_mismatch() ------------------------------------------------
+
+test_that("check_q_mismatch() accepts matching values", {
   expect_silent(check_q_mismatch(c(1, 1, 2, 10, 6), c(1, 1, 2, 10, 6)))
-
-  # No error on missing
   expect_silent(check_q_mismatch(c(10, 7, 1), c(10, NA, NA)))
+  expect_silent(check_q_mismatch(c(5, 5, 5), c(5, 5, 5)))
+})
 
-  # Error on mismatch
-  expect_error(check_q_mismatch(c(10, 11, 1), c(10, 10, NA)))
+test_that("check_q_mismatch() handles NA values correctly", {
+  expect_silent(check_q_mismatch(c(10, 11, 1), c(10, NA, NA)))
+  expect_silent(check_q_mismatch(c(1, 2, 3), c(NA, NA, NA)))
+  expect_silent(check_q_mismatch(c(5, 5), c(NA, 5)))
+})
+
+test_that("check_q_mismatch() errors on mismatched values", {
+  expect_error(
+    check_q_mismatch(c(10, 11, 1), c(10, 10, NA)),
+    "Mismatch between evaluated and deployed questions"
+  )
+  expect_error(
+    check_q_mismatch(c(1, 2, 3), c(2, 2, 3)),
+    "Mismatch between evaluated and deployed questions"
+  )
+  expect_error(
+    check_q_mismatch(c(5, 5, 5), c(5, 6, 5)),
+    "Mismatch between evaluated and deployed questions"
+  )
+})
+
+test_that("check_q_mismatch() handles edge cases", {
+  expect_silent(check_q_mismatch(integer(0), integer(0)))
+  expect_silent(check_q_mismatch(c(1), c(1)))
+  expect_silent(check_q_mismatch(c(1), c(NA)))
 })
 
 
+# Test evals_expected() ---------------------------------------------------
+test_that("evals_expected()", {
+  skip_if_no_data()
+  expect_silent(e <- evals_expected("deployment1", "testuser"))
+  expect_s3_class(e, "data.frame")
+
+  # Include model-level compoenents
+  expect_true("ALL" %in% e$species_id)
+
+  # Include app-level components for each 'species'
+  expect_true("app" %in% e$component_id)
+  expect_equal(sum(e$component_id %in% "app"), dplyr::n_distinct(e$species_id))
+})
+# Test evals_details() ----------------------------------------------------
+
+test_that("evals_details()", {
+  skip_if_no_data()
+  expect_silent(e <- evals_details("deployment1", "testuser"))
+
+  expect_s3_class(e, "data.frame")
+
+  # Include model-level compoenents
+  expect_true("ALL" %in% e$species_id)
+
+  # Include abandoned
+  expect_true("abandoned" %in% names(e))
+})
+
+# save_evaluations / read_evaluations ---------------------------------------
 test_that("save/read evaluations", {
   skip_if_no_data()
 
