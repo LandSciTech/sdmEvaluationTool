@@ -154,7 +154,7 @@ test_that("save/read evaluations", {
   expect_silent(q0 <- do.call(prep_questions, inputs))
   expect_silent(a <- test_input_evals(q0))
 
-  expect_output(save_evaluations(q0, a, user_id = "testuser"))
+  expect_silent(save_evaluations(q0, a, user_id = "testuser"))
 
   expect_silent(
     q1 <- do.call(prep_questions, inputs) |>
@@ -162,4 +162,15 @@ test_that("save/read evaluations", {
   )
 
   expect_equal(a, q1)
+
+  # Check that empty spatial also works
+  #   Empty spatial responses are normalized to empty strings when reloaded
+  empty_id <- stringr::str_subset(names(a), "5_0-Comment$")
+  a[empty_id] <- list(NULL)
+
+  expect_silent(save_evaluations(q0, a, user_id = "testuser"))
+  q1 <- do.call(prep_questions, inputs) |>
+    evals_list()
+
+  expect_equal(q1[[empty_id]], "")
 })
