@@ -117,9 +117,8 @@ test_input_evals <- function(questions) {
     } else if (q$type[i] == "spatial") {
       v[[i]] <- paste0("id", 1:100)[sample(
         1:100,
-        size = sample(0:10, size = 1)
+        size = sample(1:10, size = 1)
       )]
-      if (length(v[[i]]) == 0) v[[i]] <- NULL
     } else if (q$type[i] == "ordinal") {
       v[[i]] <- sample(
         c(
