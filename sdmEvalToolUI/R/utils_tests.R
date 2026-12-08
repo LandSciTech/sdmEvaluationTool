@@ -81,7 +81,6 @@ test_page <- function(
 #' @param deployment_id Character. Example Deployment ID.
 #' @param model_id Character. Example Model ID.
 #' @param species_id Character. Example Species ID.
-#' @param spatial_ids Character. Optional starting spatial ids.
 #' @param spatial_selection List. Optional starting spatial selection
 #' (`show_clicked` and `show_spatial_ids`).
 #' @param map_views List. Optional set map views for map synchronization.
@@ -147,7 +146,10 @@ skip_if_no_data <- function() {
     testthat::skip(
       paste0(
         "No data available for testing: ",
-        normalizePath(sdmEvalToolCore::sdmevaltool_options()$base)
+        normalizePath(
+          sdmEvalToolCore::sdmevaltool_options()$base,
+          mustWork = FALSE
+        )
       )
     )
   }

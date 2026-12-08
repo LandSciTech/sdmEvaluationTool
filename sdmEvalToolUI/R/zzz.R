@@ -9,7 +9,7 @@ utils::globalVariables(c(
 
   # Input args
   "model_id", "species_id", "deployment_id",
-  "opts", "abandoned", "unsaved", "map_views",
+  "opts", "abandoned", "unsaved", "map_views", "subunits",
 
   # spatial_selection list arg gives...
   "show_clicked", "show_spatial_ids",
