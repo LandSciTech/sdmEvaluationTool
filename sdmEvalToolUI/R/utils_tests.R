@@ -156,13 +156,7 @@ skip_if_no_data <- function() {
 }
 
 local_test_db <- function(verbose = FALSE) {
-  fun <- sdmEvalToolCore::test_db
-  if (!verbose) {
-    suppressMessages(con <- fun())
-  } else {
-    con <- fun()
-  }
-
+  con <- sdmEvalToolCore::test_db()
   opts <- options(sdmevaltool.testing = TRUE, sdmevaltool.test_db = con)
 
   # Reset options and disconnect

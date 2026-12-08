@@ -4,7 +4,8 @@ library(shinytest2)
 opts <- sdmevaltool_options()
 
 sdmevaltool_options(
-  base = testthat::test_path("../../../misc/base")
+  base = testthat::test_path("../../../misc/base"),
+  verbose = 0
 )
 
 withr::defer(sdmevaltool_options(opts), envir = testthat::teardown_env())
