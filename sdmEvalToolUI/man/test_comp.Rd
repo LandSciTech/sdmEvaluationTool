@@ -30,8 +30,6 @@ test_comp(
 (\code{show_clicked} and \code{show_spatial_ids}).}
 
 \item{map_views}{List. Optional set map views for map synchronization.}
-
-\item{spatial_ids}{Character. Optional starting spatial ids.}
 }
 \value{
 Shiny App
