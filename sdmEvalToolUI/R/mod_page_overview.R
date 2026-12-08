@@ -240,6 +240,8 @@ evals_table <- function(tbl, user_role) {
   tbl_top <- tbl |>
     dplyr::summarize(
       progress = sum(.data$n_q_complete) / sum(.data$n_q),
+      # TODO: Or should this be omitted?
+      progress = tidyr::replace_na(.data$progress, 0),
       .by = c(
         "model_name",
         "evaluation_create_user_name",
