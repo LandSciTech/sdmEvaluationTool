@@ -12,7 +12,7 @@
       "lat": 54.77534585936447
     },
     "comp_summary-map_groups": [
-      "CartoDB",
+      "Open Street Map",
       "editableFeatureGroup",
       "Subunits"
     ],
@@ -40,20 +40,6 @@
               "http://mt0.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&s=Ga",
               null,
               "Google",
-              {
-                "errorTileUrl": "",
-                "noWrap": false,
-                "zIndex": 200,
-                "detectRetina": false
-              }
-            ]
-          },
-          {
-            "method": "addProviderTiles",
-            "args": [
-              "CartoDB.Positron",
-              null,
-              "CartoDB",
               {
                 "errorTileUrl": "",
                 "noWrap": false,
@@ -3421,9 +3407,8 @@
             "method": "addLayersControl",
             "args": [
               [
-                "CartoDB",
-                "ESRI",
                 "Open Street Map",
+                "ESRI",
                 "Google"
               ],
               "Subunits",
@@ -3459,12 +3444,12 @@
         }
       },
       "evals": [
-        "calls.5.args.0.onClick"
+        "calls.4.args.0.onClick"
       ],
       "jsHooks": {
         "render": [
           {
-            "code": "function(el, x, data) {\n  return (  function(el, x) {\n    var map = this;\n    \n    // Track visible layers\n    var visibleLayers = [];\n    \n    // When layer is added\n    map.on('overlayadd', function(e) {\n      visibleLayers.push(e.name);\n      Shiny.setInputValue('comp_summary-layers_visible', visibleLayers);\n    });\n    \n    // When layer is removed\n    map.on('overlayremove', function(e) {\n      var index = visibleLayers.indexOf(e.name);\n      if (index > -1) {\n        visibleLayers.splice(index, 1);\n      }\n      Shiny.setInputValue('comp_summary-layers_visible', visibleLayers);\n    });\n    \n    // Initialize with currently visible layers\n    setTimeout(function() {\n      map.eachLayer(function(layer) {\n        if (layer.options && layer.options.group && map.hasLayer(layer)) {\n          if (!visibleLayers.includes(layer.options.group)) {\n            visibleLayers.push(layer.options.group);\n          }\n        }\n      });\n      Shiny.setInputValue('comp_summary-layers_visible', visibleLayers);\n    }, 500);\n  }).call(this.getMap(), el, x, data);\n}",
+            "code": "function(el, x, data) {\n  return (  function(el, x) {\n    var map = this;\n\n    // Track visible layers\n    var visibleLayers = [];\n\n    // When layer is added\n    map.on('overlayadd', function(e) {\n      visibleLayers.push(e.name);\n      Shiny.setInputValue('comp_summary-layers_visible', visibleLayers);\n    });\n\n    // When layer is removed\n    map.on('overlayremove', function(e) {\n      var index = visibleLayers.indexOf(e.name);\n      if (index > -1) {\n        visibleLayers.splice(index, 1);\n      }\n      Shiny.setInputValue('comp_summary-layers_visible', visibleLayers);\n    });\n\n    // Initialize with currently visible layers\n    setTimeout(function() {\n      map.eachLayer(function(layer) {\n        if (layer.options && layer.options.group && map.hasLayer(layer)) {\n          if (!visibleLayers.includes(layer.options.group)) {\n            visibleLayers.push(layer.options.group);\n          }\n        }\n      });\n      Shiny.setInputValue('comp_summary-layers_visible', visibleLayers);\n    }, 500);\n  }).call(this.getMap(), el, x, data);\n}",
             "data": null
           }
         ]

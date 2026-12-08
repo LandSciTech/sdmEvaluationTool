@@ -10,7 +10,7 @@ mod_utils_evaluations_server(
   deployment_id,
   model_id,
   species_id,
-  spatial_ids = reactive(NULL),
+  spatial_ids = NULL,
   opts,
   abandoned,
   unsaved
@@ -27,8 +27,8 @@ mod_utils_evaluations_server(
 
 \item{species_id}{Character. Species ID}
 
-\item{spatial_ids}{Reactive Character vector. Spatial Ids to use when populating
-spatial evaluation selectizes.}
+\item{spatial_ids}{Character vector. Spatial Ids from subunits to use when
+populating spatial evaluation selectizes.}
 
 \item{opts}{List. Options list of reactives, originates from \code{\link[=sdm_tool]{sdm_tool()}}.}
 

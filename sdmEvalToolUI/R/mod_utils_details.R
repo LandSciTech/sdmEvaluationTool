@@ -37,12 +37,12 @@ mod_utils_details_server <- function(id = "details", details) {
     output$details <- renderUI({
       # note: same info is in the db as in the json file
       # need to decide which to use
-      sett <- jsonlite::fromJSON(details()$deployment_settings)
+      sett <- jsonlite::fromJSON(details$deployment_settings)
       tagList(
-        h3(details()$deployment_name),
+        h3(details$deployment_name),
         markdown(sett$instructions_to_evaluators)
       )
     })
-    output$name <- renderText(details()$deployment_name)
+    output$name <- renderText(details$deployment_name)
   })
 }

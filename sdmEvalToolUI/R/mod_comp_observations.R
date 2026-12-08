@@ -52,11 +52,10 @@ mod_comp_observations_ui <- function(
 #'
 #' @param id Module ID
 #' @param parent_id Parent tab ID (used to identify which tab is active)
-#' @param deployment_id Deployment ID. Required for subunits.
+#' @param subunits Spatial Data frame. Deployment subunits.
 #' @param model_id Model ID
 #' @param species_id Species ID
 #' @param spatial_selection Spatial selection
-#' @param spatial_ids Spatial IDs
 #' @param map_views List. List of reactiveVals `active_tab`, `set_by` and
 #'   `view` (list with zoom and lat/lon).
 #'
@@ -67,14 +66,12 @@ mod_comp_observations_ui <- function(
 mod_comp_observations_server <- function(
   id = "comp_observations",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   species_id,
   spatial_selection,
-  spatial_ids, # ReactiveVal to be update
   map_views
 ) {
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   purrr::walk(map_views, \(v) stopifnot(is.reactive(v)))
@@ -95,10 +92,6 @@ mod_comp_observations_server <- function(
       species_id(),
       output_type = "points" # Converted to raster in obs_raster() after filtering
     ))
-
-    subunits <- reactive({
-      deployment_subunits_prep(deployment_id())
-    })
 
     # Filter observations on the map
     output$ui_selectors <- renderUI({
@@ -176,7 +169,7 @@ mod_comp_observations_server <- function(
     output$map <- leaflet::renderLeaflet({
       obs_map_raster(
         obs_raster(),
-        subunits(),
+        subunits,
         ns = session$ns
       ) |>
         set_view(map_views, "observations")
@@ -197,14 +190,11 @@ mod_comp_observations_server <- function(
 
     mod_utils_map_selections_server(
       "select",
-      data = subunits,
+      data_sf = subunits,
       spatial_selection,
       interactions,
       parent_session = session
     )
-
-    # Return ---------------------
-    observe(spatial_ids(subunits()$id))
   })
 }
 

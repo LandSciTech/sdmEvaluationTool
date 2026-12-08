@@ -50,7 +50,7 @@ mod_utils_map_selections_ui <- function(id) {
 #' through the 'show' button from evaluations.
 #'
 #' @param id Character. Shiny module ID
-#' @param data Spatial Data frame. Data from which selections will be made.
+#' @param data_sf Spatial Data frame. Data from which selections will be made.
 #' @param spatial_selection List of `show_clicked` reactiveVal which indicates
 #' which show button was last clicked and `show_spatial_ids` which contains a
 #' list of spatial ids by category to highlight.
@@ -63,13 +63,11 @@ mod_utils_map_selections_ui <- function(id) {
 
 mod_utils_map_selections_server <- function(
   id,
-  data,
+  data_sf,
   spatial_selection,
   interactions,
   parent_session = getDefaultReactiveDomain()
 ) {
-  stopifnot(is.reactive(data))
-
   expand_list(spatial_selection) # Leads to following two objects --->
   stopifnot(is.reactive(show_clicked)) # reactiveVal
   stopifnot(is.reactive(show_spatial_ids))
@@ -92,12 +90,12 @@ mod_utils_map_selections_server <- function(
       if (length(unselect) > 0) {
         leaflet::leafletProxy("map", session = parent_session) |>
           leaflet::removeShape(layerId = unselect) |>
-          add_subunits(dplyr::filter(data(), id %in% unselect))
+          add_subunits(dplyr::filter(data_sf, id %in% unselect))
       }
 
       if (nrow(select) > 0) {
         levels <- unique(select$type)
-        d <- dplyr::right_join(data(), select, by = "id") |>
+        d <- dplyr::right_join(data_sf, select, by = "id") |>
           dplyr::mutate(type = factor(.data$type, levels = levels))
 
         leaflet::leafletProxy("map", session = parent_session) |>
@@ -118,7 +116,7 @@ mod_utils_map_selections_server <- function(
       poly <- coords_to_poly(interactions$draw_new_feature$geometry)
 
       # Store the selections
-      s <- data()
+      s <- data_sf
 
       # Filter to selection
       s <- sf::st_filter(s, poly)
@@ -173,7 +171,7 @@ mod_utils_map_selections_server <- function(
         glue::glue("No areas selected")
       ))
 
-      r <- data() |>
+      r <- data_sf |>
         dplyr::right_join(curr_selected(), by = "id") |>
         dplyr::relocate("type") |>
         sf::st_drop_geometry() |>
@@ -190,9 +188,9 @@ mod_utils_map_selections_server <- function(
         nrow(curr_selected()) == 0 ||
           "Selected" %in% curr_selected()$type
       ) {
-        title <- glue::glue("Currently selected areas")
+        title <- "Currently selected areas"
       } else {
-        title <- glue::glue("Identified areas")
+        title <- "Identified areas"
       }
       title
     })
@@ -200,7 +198,7 @@ mod_utils_map_selections_server <- function(
     output$selected <- renderText({
       req(curr_selected())
       req("Selected" %in% curr_selected()$type)
-      data() |>
+      data_sf |>
         dplyr::filter(
           .data$id %in%
             curr_selected()$id[curr_selected()$type == "Selected"]

@@ -119,7 +119,7 @@ db_read_user_info <- function(con, user_id, deployment_id) {
     dplyr::filter(.data$user_id == .env$user_id) |>
     dplyr::collect() |>
     dplyr::mutate(admin = as.logical(.data$admin))
-  if (nrow(tbl_user) < 0L) {
+  if (nrow(tbl_user) == 0L) {
     stop("User ", sQuote(user_id), " unknown.")
   }
   # user roles
@@ -129,7 +129,7 @@ db_read_user_info <- function(con, user_id, deployment_id) {
       .data$user_id == .env$user_id
     ) |>
     dplyr::collect()
-  if (nrow(tbl_access) < 0L) {
+  if (nrow(tbl_access) == 0L) {
     stop(
       "User ",
       sQuote(user_id),
@@ -455,7 +455,8 @@ db_create_tables <- function(
 #' models <- data.frame(
 #'     model_id = "bam_v5_can71",
 #'     model_name = "BAM v5 Can 71",
-#'     model_description = "BAM version 5 Canada model in BCR 71"
+#'     model_description = "BAM version 5 Canada model in BCR 71",
+#'     model_status = "published" 
 #' )
 #' db_write_table(con, "models", models, mode = "insert")
 #' db_disconnect(con)

@@ -11,7 +11,7 @@
       "lat": 54.52108149544362
     },
     "comp_predictor_raster-map_groups": [
-      "CartoDB",
+      "Open Street Map",
       "editableFeatureGroup",
       "AHM_1km",
       "Subunits"
@@ -41,20 +41,6 @@
               "http://mt0.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&s=Ga",
               null,
               "Google",
-              {
-                "errorTileUrl": "",
-                "noWrap": false,
-                "zIndex": 200,
-                "detectRetina": false
-              }
-            ]
-          },
-          {
-            "method": "addProviderTiles",
-            "args": [
-              "CartoDB.Positron",
-              null,
-              "CartoDB",
               {
                 "errorTileUrl": "",
                 "noWrap": false,
@@ -3484,9 +3470,8 @@
             "method": "addLayersControl",
             "args": [
               [
-                "CartoDB",
-                "ESRI",
                 "Open Street Map",
+                "ESRI",
                 "Google"
               ],
               "Subunits",
@@ -3522,12 +3507,12 @@
         }
       },
       "evals": [
-        "calls.5.args.0.onClick"
+        "calls.4.args.0.onClick"
       ],
       "jsHooks": {
         "render": [
           {
-            "code": "function(el, x, data) {\n  return (  function(el, x) {\n    var map = this;\n    \n    // Track visible layers\n    var visibleLayers = [];\n    \n    // When layer is added\n    map.on('overlayadd', function(e) {\n      visibleLayers.push(e.name);\n      Shiny.setInputValue('layers_visible', visibleLayers);\n    });\n    \n    // When layer is removed\n    map.on('overlayremove', function(e) {\n      var index = visibleLayers.indexOf(e.name);\n      if (index > -1) {\n        visibleLayers.splice(index, 1);\n      }\n      Shiny.setInputValue('layers_visible', visibleLayers);\n    });\n    \n    // Initialize with currently visible layers\n    setTimeout(function() {\n      map.eachLayer(function(layer) {\n        if (layer.options && layer.options.group && map.hasLayer(layer)) {\n          if (!visibleLayers.includes(layer.options.group)) {\n            visibleLayers.push(layer.options.group);\n          }\n        }\n      });\n      Shiny.setInputValue('layers_visible', visibleLayers);\n    }, 500);\n  }).call(this.getMap(), el, x, data);\n}",
+            "code": "function(el, x, data) {\n  return (  function(el, x) {\n    var map = this;\n\n    // Track visible layers\n    var visibleLayers = [];\n\n    // When layer is added\n    map.on('overlayadd', function(e) {\n      visibleLayers.push(e.name);\n      Shiny.setInputValue('layers_visible', visibleLayers);\n    });\n\n    // When layer is removed\n    map.on('overlayremove', function(e) {\n      var index = visibleLayers.indexOf(e.name);\n      if (index > -1) {\n        visibleLayers.splice(index, 1);\n      }\n      Shiny.setInputValue('layers_visible', visibleLayers);\n    });\n\n    // Initialize with currently visible layers\n    setTimeout(function() {\n      map.eachLayer(function(layer) {\n        if (layer.options && layer.options.group && map.hasLayer(layer)) {\n          if (!visibleLayers.includes(layer.options.group)) {\n            visibleLayers.push(layer.options.group);\n          }\n        }\n      });\n      Shiny.setInputValue('layers_visible', visibleLayers);\n    }, 500);\n  }).call(this.getMap(), el, x, data);\n}",
             "data": null
           }
         ]
@@ -3704,9 +3689,9 @@
       "deps": [
         {
           "name": "bslib-component-js",
-          "version": "0.11.0",
+          "version": "0.12.0",
           "src": {
-            "href": "bslib-component-js-0.11.0"
+            "href": "bslib-component-js-0.12.0"
           },
           "meta": null,
           "script": [
@@ -3725,9 +3710,9 @@
         },
         {
           "name": "bslib-component-css",
-          "version": "0.11.0",
+          "version": "0.12.0",
           "src": {
-            "href": "bslib-component-css-0.11.0"
+            "href": "bslib-component-css-0.12.0"
           },
           "meta": null,
           "script": null,
@@ -3739,9 +3724,9 @@
         },
         {
           "name": "bslib-tag-require",
-          "version": "0.11.0",
+          "version": "0.12.0",
           "src": {
-            "href": "bslib-tag-require-0.11.0"
+            "href": "bslib-tag-require-0.12.0"
           },
           "meta": null,
           "script": "tag-require.js",

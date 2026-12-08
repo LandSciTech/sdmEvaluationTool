@@ -55,8 +55,9 @@ mod_page_template_ui <- function(
 #'
 #' @param id Shiny module ID
 #' @param ... Additional arguments passed via expand_dots including
-#' `deployment_id`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`
-#' list (see [sdm_tool()] which programmatically calls all module pages.
+#'   `deployment_id`, `model_id`, `species_id`, `abandoned`, `unsaved`, and
+#'   `opts` list (see [sdm_tool()] which programmatically calls all module
+#'   pages.
 #'
 #' @returns Server function for Shiny module
 #'
@@ -64,15 +65,16 @@ mod_page_template_ui <- function(
 
 mod_page_template_server <- function(id = "template", ...) {
   expand_dots(...) # Turn `...` into arguments
-  # TEMPLATE: This section checks if all standard args are reactive
+  # TEMPLATE: This section checks if all standard reactive args are reactive.
+  # This excludes `deployment_id` which is static.
   # This also serves to remind the developer which args are passed from
   # the main app (in `app.R`) via `...`
   # It also includes `opts` which is a list of option-like reactives
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
   stopifnot(is.reactive(unsaved)) # reactiveVal
+  stopifnot(!is.null(deployment_id))
   purrr::walk(opts, \(o) stopifnot(is.reactive(o)))
 
   moduleServer(id, function(input, output, session) {
