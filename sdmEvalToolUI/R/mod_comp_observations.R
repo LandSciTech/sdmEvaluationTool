@@ -98,13 +98,13 @@ mod_comp_observations_server <- function(
       tagList(
         div(
           style = "display:grid; grid-template-columns: 200px 200px 200px 200px; gap: 10px; padding-bottom:0;",
-          selectInput(
+          sdm_select(
             ns("year"),
             label = "Year",
             choices = sort(unique(obs()$year)),
             multiple = TRUE
           ),
-          selectInput(
+          sdm_select(
             ns("month"),
             label = "Month",
             choices = stats::na.omit(unique(obs()$month)[match(
@@ -113,13 +113,13 @@ mod_comp_observations_server <- function(
             )]),
             multiple = TRUE
           ),
-          selectInput(
+          sdm_select(
             ns("hours"),
             label = "Hours (after sunrise)",
             choices = sort(unique(obs()$hours)),
             multiple = TRUE
           ),
-          selectInput(
+          sdm_select(
             ns("method"),
             label = "Method",
             choices = sort(unique(obs()$method)),
