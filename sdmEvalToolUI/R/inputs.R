@@ -194,7 +194,7 @@ ui_questions <- function(
             parent_id <- stringr::str_replace(question_id, "\\d+$", "0")
             if (parent_spatial) {
               condition <- glue::glue(
-                "input['{parent_id}-{parent_values}'].length > 0"
+                "(input['{parent_id}-{parent_values}'] || []).length > 0"
               ) |>
                 glue::glue_collapse(sep = " || ")
             } else {
