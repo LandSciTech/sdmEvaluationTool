@@ -169,7 +169,7 @@ prep_predictor_metadata(
 
 # --------- model_metadata ----
 
-fi <- file.path(path, "metadata", "metadata_Knight_2025-12-16.csv")
+fi <- file.path(path, "metadata", "metadata_Knight_2026-09-21.csv")
 x <- read_file(fi)
 
 x$metadata_id <- x[["X"]]
