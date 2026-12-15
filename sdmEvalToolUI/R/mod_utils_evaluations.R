@@ -8,7 +8,7 @@
 #' @param user_role Character. User role to test.
 #' @param user_admin Character. User admin role to test.
 #'
-#' @returns
+#' @returns Shiny app
 #'
 #' @noRd
 #' @examplesIf interactive()
