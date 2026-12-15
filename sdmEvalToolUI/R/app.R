@@ -585,6 +585,11 @@ sdm_theme <- function() {
       .popover {
         max-width: 40% !important;
       }
+      .popover-body {
+        max-height: 600px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
       .popover-contents table {
         margin-top: 10px;
       }
