@@ -286,6 +286,20 @@ ui_questions_update <- function(questions, spatial_ids = NULL) {
   })
 }
 
+#' Create Metadata Popovers
+#'
+#' @param metadata Data frame. Contains metadata_id, element, value.
+#'
+#' @returns HTML to create metadata popover
+#'
+#' @noRd
+#' @examplesIf interactive()
+#' ids <- c(paste0("o_utility_", 2:3), paste0("d_part_",1:3), paste0("m_estim_", 1:3))
+#' m <- prep_materials("model_metadata", model_id = "bam_v5_can71")
+#' m <- m[, c("metadata_id", "element", "value")]
+#' m <- m[m$metadata_id %in% ids, ]
+#' bslib::page(theme = sdm_theme(), ui_metadata(m))
+
 ui_metadata <- function(metadata) {
   if (nrow(metadata) == 0) {
     return(tagList())
