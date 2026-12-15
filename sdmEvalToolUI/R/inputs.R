@@ -307,6 +307,7 @@ ui_metadata <- function(metadata) {
   if (nrow(metadata) == 0) {
     return(tagList())
   }
+  metadata <- metadata[metadata$value != "" & !is.na(metadata$value), ]
 
   popover(
     bsicons::bs_icon("exclamation-circle"),
