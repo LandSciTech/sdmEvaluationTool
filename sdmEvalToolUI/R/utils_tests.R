@@ -25,6 +25,12 @@ test_page <- function(
   user_admin = FALSE,
   map_views = list(active_tab = NULL, set_by = NULL, view = NULL)
 ) {
+  if (testthat::is_testing()) {
+    sdmevaltool_options(
+      base = testthat::test_path("../../../misc/sdm_evaluation_results")
+    )
+  }
+
   opts <- list(
     user_id = user_id,
     user_role = user_role,
