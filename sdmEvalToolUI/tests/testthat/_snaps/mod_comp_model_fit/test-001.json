@@ -14,22 +14,22 @@
           "attribs": {
             "data": {
               "metric": [
-                "prevalence",
-                "AUC_init",
-                "AUC_final",
-                "pseudo_R2",
-                "occc",
-                "oprec",
-                "oaccu"
+                "Prevalence",
+                "Null.model.ROC.AUC",
+                "Final.model.ROC.AUC",
+                "Pseudo.R2",
+                "Concordance.correlation.coefficient",
+                "Overall.precision",
+                "Overall.accuracy"
               ],
               "value": [
-                0.0102579407909524,
+                0.0171999067078976,
                 0.574209603589645,
                 0.605114538443927,
                 0.00294378294817931,
-                0.593391177710304,
-                0.616413003639479,
-                0.962651946352126
+                0.766697427733587,
+                0.901569293594256,
+                0.85040321712491
               ]
             },
             "columns": [
@@ -55,7 +55,7 @@
             "searchable": true,
             "defaultPageSize": 7,
             "minRows": 7,
-            "dataKey": "80d5951b877447b5512c7d0b4826d806",
+            "dataKey": "14ff5cceb914291633e2ce00a8485922",
             "static": false
           },
           "children": [

@@ -117,7 +117,7 @@ test_comp <- function(
 ) {
   if (testthat::is_testing()) {
     sdmevaltool_options(
-      base = testthat::test_path("../../../misc/base")
+      base = testthat::test_path("../../../misc/sdm_evaluation_results")
     )
   }
 

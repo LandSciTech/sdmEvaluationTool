@@ -4,7 +4,7 @@ library(shinytest2)
 opts <- sdmevaltool_options()
 
 sdmevaltool_options(
-  base = testthat::test_path("../../../misc/base"),
+  base = testthat::test_path("../../../misc/sdm_evaluation_results/"),
   verbose = 0
 )
 
