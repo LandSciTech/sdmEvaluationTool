@@ -75,7 +75,12 @@ test_page <- function(
     }
   }
 
-  shiny::shinyApp(ui, server, options = list(port = 7405))
+  if (testthat::is_testing()) {
+    shinyopts <- list()
+  } else {
+    shinyopts <- list(port = 7405)
+  }
+  shiny::shinyApp(ui, server, options = shinyopts)
 }
 
 #' Create Test App for Component Modules
@@ -137,7 +142,12 @@ test_comp <- function(
     do.call(get(paste0(module, "_server")), u)
   }
 
-  shiny::shinyApp(ui, server, options = list(port = 7405))
+  if (testthat::is_testing()) {
+    shinyopts <- list()
+  } else {
+    shinyopts <- list(port = 7405)
+  }
+  shiny::shinyApp(ui, server, options = shinyopts)
 }
 
 
