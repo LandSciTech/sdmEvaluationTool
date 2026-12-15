@@ -299,6 +299,9 @@ ui_questions_update <- function(questions, spatial_ids = NULL) {
 #' m <- m[, c("metadata_id", "element", "value")]
 #' m <- m[m$metadata_id %in% ids, ]
 #' bslib::page(theme = sdm_theme(), ui_metadata(m))
+#'
+#' m$value[2] <- ""
+#' bslib::page(theme = sdm_theme(), ui_metadata(m))
 
 ui_metadata <- function(metadata) {
   if (nrow(metadata) == 0) {
