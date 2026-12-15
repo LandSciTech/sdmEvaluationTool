@@ -35,7 +35,7 @@ mod_comp_obs_chart_ui <- function(
       div(
         class = "sub-card-inputs",
         style = "display:grid; grid-template-columns: 200px 200px 200px; gap: 10px;",
-        selectInput(
+        sdm_select(
           NS(id, "summary"),
           label = "Summarize",
           choices = c(
@@ -43,7 +43,7 @@ mod_comp_obs_chart_ui <- function(
             "Detections" = "ndet"
           )
         ),
-        selectInput(
+        sdm_select(
           NS(id, "groups"),
           label = "Group by",
           choices = c(
@@ -53,7 +53,7 @@ mod_comp_obs_chart_ui <- function(
             "Method" = "method"
           )
         ),
-        selectInput(
+        sdm_select(
           NS(id, "fill"),
           label = "Color by",
           choices = c(

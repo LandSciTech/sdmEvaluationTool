@@ -156,6 +156,40 @@ sdm_spinner <- function(ui_element) {
   )
 }
 
+#' Wrap selectizeInput to include custom options
+#'
+#' Adds a default of ignoring password autofillers for selectize inputs.
+#'
+#' @param inputId Character. See ?selectizeInput.
+#' @param ... See ?selectizeInput.
+#' @param options List. See ?selectizeInput.
+#' @param width CSS width. See ?selectizeInput.
+#'
+#' @returns selectizeInput()
+#'
+#' @noRd
+sdm_select <- function(inputId, ..., options = NULL, width = NULL) {
+  opts <- list(
+    onInitialize = I(
+      "function() {
+  this.$control_input.attr({
+    'autocomplete': 'off',
+    'data-1p-ignore': '',
+    'data-lpignore': 'true',
+    'data-bwignore': 'true',
+    'data-form-type': 'other'
+  });
+}"
+    )
+  )
+
+  if (!is.null(options)) {
+    opts <- append(options, opts)
+  }
+
+  selectizeInput(inputId, ..., options = opts, width = width)
+}
+
 #' SDM tool versions of bslib functions
 #'
 #' - `sdm_card()` - Wrapper for [bslib::card()], provides defaults for `class`,
