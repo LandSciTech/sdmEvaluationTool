@@ -83,3 +83,13 @@ view_match <- function(v1, v2, tolerance = 0.01) {
 
   !is.null(v1) && !is.null(v2) && all(abs(v1 - v2) <= tolerance)
 }
+
+
+#' Check if user has a CARTODB API key
+#'
+#' @returns Logical TRUE if key found
+#'
+#' @noRd
+have_cartoDB_key <- function() {
+  nzchar(Sys.getenv("CARTODB_KEY"))
+}

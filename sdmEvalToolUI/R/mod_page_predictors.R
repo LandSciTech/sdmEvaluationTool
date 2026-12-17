@@ -49,7 +49,7 @@ mod_page_predictors_ui <- function(
 #'
 #' @param id Shiny module ID
 #' @param ... Additional arguments passed via expand_dots including
-#' `deployment_id`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
+#' `deployment_id`, `subunits`, `model_id`, `species_id`, `abandoned`, `unsaved`, `opts`,
 #' `map_views`. See [sdm_tool()] which programmatically calls all module pages.
 #'
 #' @returns Server function for Shiny module
@@ -58,7 +58,6 @@ mod_page_predictors_ui <- function(
 
 mod_page_predictors_server <- function(id = "predictors", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(abandoned)) # reactiveVal
   stopifnot(is.reactive(unsaved)) # reactiveVal
@@ -86,7 +85,7 @@ mod_page_predictors_server <- function(id = "predictors", ...) {
       "predictor_raster",
       parent_id = id,
       model_id = model_id,
-      deployment_id = deployment_id,
+      subunits = subunits,
       map_views = map_views
     )
   })

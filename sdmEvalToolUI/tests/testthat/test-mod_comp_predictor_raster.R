@@ -25,6 +25,12 @@ test_that("test_comp_predictor_raster()", {
 
   app <- shinytest2::AppDriver$new(test_comp_predictor_raster, name = "test")
   app$set_window_size(width = 1619, height = 993)
+  # Wait for leaflet to finish fitting bounds, otherwise the map center
+  # snapshot is timing-sensitive
+  app$wait_for_value(
+    input = "comp_predictor_raster-map_bounds",
+    ignore = list(NULL)
+  )
   app$wait_for_idle()
   app$expect_values()
   app$stop()

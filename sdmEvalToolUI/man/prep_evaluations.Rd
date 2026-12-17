@@ -4,10 +4,10 @@
 \alias{prep_evaluations}
 \title{Fetch and format submitted evaluations}
 \usage{
-prep_evaluations(user_id, deployment_id = NULL)
+prep_evaluations(user_ids, deployment_id = NULL)
 }
 \arguments{
-\item{user_id}{Character. User ID.}
+\item{user_ids}{Character. User ID(s).}
 
 \item{deployment_id}{Character. Deployment ID}
 }

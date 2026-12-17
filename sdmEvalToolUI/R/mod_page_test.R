@@ -58,7 +58,6 @@ mod_page_test_ui <- function(
 
 mod_page_test_server <- function(id = "test", ...) {
   expand_dots(...)
-  stopifnot(is.reactive(deployment_id))
   stopifnot(is.reactive(model_id))
   stopifnot(is.reactive(species_id))
   purrr::walk(opts, \(o) stopifnot(is.reactive(o)))
@@ -78,12 +77,12 @@ mod_page_test_server <- function(id = "test", ...) {
     # Evaluations ----------------------------------------------------
     questions_init <- reactive({
       prep_questions(
-        deployment_id = deployment_id(),
+        deployment_id = deployment_id,
         model_id = model_id(),
         species_id = species_id()
       )
     }) |>
-      bindCache(deployment_id(), model_id(), species_id())
+      bindCache(model_id(), species_id())
 
     output$ui_questions <- renderUI({
       ui_questions(questions_init())

@@ -56,7 +56,8 @@ deployments <- data.frame(
     timestamp_to(now()),
     timestamp_to(now() + 60 * 60)
   ),
-  deployment_settings = c("[]", "[]")
+  deployment_settings = c("[]", "[]"),
+  deployment_status = "published"
 )
 # try again
 db_write_table(con, "deployments", deployments, "insert")

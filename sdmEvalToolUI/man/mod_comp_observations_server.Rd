@@ -7,11 +7,10 @@
 mod_comp_observations_server(
   id = "comp_observations",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   species_id,
   spatial_selection,
-  spatial_ids,
   map_views
 )
 }
@@ -20,15 +19,13 @@ mod_comp_observations_server(
 
 \item{parent_id}{Parent tab ID (used to identify which tab is active)}
 
-\item{deployment_id}{Deployment ID. Required for subunits.}
+\item{subunits}{Spatial Data frame. Deployment subunits.}
 
 \item{model_id}{Model ID}
 
 \item{species_id}{Species ID}
 
 \item{spatial_selection}{Spatial selection}
-
-\item{spatial_ids}{Spatial IDs}
 
 \item{map_views}{List. List of reactiveVals \code{active_tab}, \code{set_by} and
 \code{view} (list with zoom and lat/lon).}

@@ -12,9 +12,12 @@ db_connect_check(dbname = NULL, ...)
 \item{...}{Arguments passed to \code{\link[DBI:dbConnect]{DBI::dbConnect()}}.}
 }
 \value{
-A database connection.
+A database connection. When \code{getOption("sdmevaltool.testing")} is
+\code{TRUE}, this connects to the shared in-memory database in
+\code{getOption("sdmevaltool.test_db")}, or creates one with
+\code{\link[sdmEvalToolCore:test_db]{sdmEvalToolCore::test_db()}} if that option is unset.
 }
 \description{
-Put the checks here rather than sdmEvalToolCore to avoid Shiny dependency
-in core package.
+Put the checks here rather than sdmEvalToolCore to avoid Shiny dependency in
+core package.
 }

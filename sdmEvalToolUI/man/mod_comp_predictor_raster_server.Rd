@@ -7,7 +7,7 @@
 mod_comp_predictor_raster_server(
   id = "comp_predictor_raster",
   parent_id,
-  deployment_id,
+  subunits,
   model_id,
   map_views
 )
@@ -17,7 +17,7 @@ mod_comp_predictor_raster_server(
 
 \item{parent_id}{Parent tab ID (used to identify which tab is active)}
 
-\item{deployment_id}{Deployment ID. Required for subunits.}
+\item{subunits}{Spatial Data frame. Deployment subunits.}
 
 \item{model_id}{Model ID}
 
