@@ -25,6 +25,12 @@ test_page <- function(
   user_admin = FALSE,
   map_views = list(active_tab = NULL, set_by = NULL, view = NULL)
 ) {
+  if (testthat::is_testing()) {
+    sdmevaltool_options(
+      base = testthat::test_path("../../../misc/sdm_evaluation_results")
+    )
+  }
+
   opts <- list(
     user_id = user_id,
     user_role = user_role,
@@ -69,7 +75,12 @@ test_page <- function(
     }
   }
 
-  shiny::shinyApp(ui, server, options = list(port = 7405))
+  if (testthat::is_testing()) {
+    shinyopts <- list()
+  } else {
+    shinyopts <- list(port = 7405)
+  }
+  shiny::shinyApp(ui, server, options = shinyopts)
 }
 
 #' Create Test App for Component Modules
@@ -106,7 +117,7 @@ test_comp <- function(
 ) {
   if (testthat::is_testing()) {
     sdmevaltool_options(
-      base = testthat::test_path("../../../misc/base")
+      base = testthat::test_path("../../../misc/sdm_evaluation_results")
     )
   }
 
@@ -131,7 +142,12 @@ test_comp <- function(
     do.call(get(paste0(module, "_server")), u)
   }
 
-  shiny::shinyApp(ui, server, options = list(port = 7405))
+  if (testthat::is_testing()) {
+    shinyopts <- list()
+  } else {
+    shinyopts <- list(port = 7405)
+  }
+  shiny::shinyApp(ui, server, options = shinyopts)
 }
 
 

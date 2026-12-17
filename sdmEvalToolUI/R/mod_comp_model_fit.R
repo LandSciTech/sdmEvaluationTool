@@ -71,9 +71,7 @@ model_fit_table <- function(model_fit) {
     model_fit,
     defaultPageSize = nrow(model_fit),
     minRows = nrow(model_fit),
-    columns = list(
-      value = reactable::colDef(format = reactable::colFormat(digits = 3))
-    ),
+    columns = col_defs(model_fit),
     searchable = TRUE
   )
 }

@@ -218,7 +218,7 @@
                 "A combination of topographic position index (TPI) and slope",
                 "Mean local surface water occurence",
                 "Mean landscape surface water occurence",
-                "Mean local surface water occurence (the frequency with which water returns from year to year)",
+                "Mean local surface water recurence (the frequency with which water returns from year to year)",
                 "Mean local surface water seasonality (number of months water is present)",
                 "Mean local peatland, defined as the percent dead organic material by dry mass with lower minimum value of 30 %",
                 "Mean local peatland, defined as the percent dead organic material by dry mass with lower minimum value of 30 %",
@@ -10220,7 +10220,7 @@
             "pagination": false,
             "defaultPageSize": 104,
             "highlight": true,
-            "dataKey": "0c0b493181a8aa750081c232b8ddd379",
+            "dataKey": "a20acf42365c95510008dafc1b6bb7ac",
             "static": false
           },
           "children": [

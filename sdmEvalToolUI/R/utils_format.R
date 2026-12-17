@@ -62,3 +62,30 @@ fmt_time <- function(time) {
     format("%a, %b %d %Y<br>%I:%M %p") |>
     stringr::str_remove_all("(?<=(\\s|<br>))0")
 }
+
+#' Create reactable `colDef()`s by column type
+#'
+#' Numeric get 3 digits by default, integers 0.
+#'
+#' @param df Data frame to be made into reactable table
+#'
+#' @returns
+#'
+#' @noRd
+#' @examples
+#' m <- mtcars
+#' reactable::reactable(m, columns = col_defs(m))
+#'
+#' m$cyl <- as.integer(m$cyl)
+#' reactable::reactable(m, columns = col_defs(m))
+#'
+col_defs <- function(df, dig = 3) {
+  purrr::map(df, \(x) {
+    switch(
+      class(x),
+      numeric = reactable::colDef(format = reactable::colFormat(digits = dig)),
+      integer = reactable::colDef(format = reactable::colFormat(digits = 0))
+    )
+  }) |>
+    purrr::compact()
+}

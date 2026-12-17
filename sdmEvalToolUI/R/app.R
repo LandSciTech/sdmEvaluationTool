@@ -107,7 +107,7 @@ sdm_tool <- function(
       !!!pages_ui,
       nav_item(div(
         id = "div_id",
-        selectInput(
+        sdm_select(
           "user_role",
           width = 130,
           label = NULL,
@@ -585,6 +585,11 @@ sdm_theme <- function() {
       .popover {
         max-width: 40% !important;
       }
+      .popover-body {
+        max-height: 600px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
       .popover-contents table {
         margin-top: 10px;
       }
@@ -789,7 +794,7 @@ sdm_inputs <- function(users) {
     nav_item(
       div(
         id = "div_id",
-        shinyjs::disabled(selectInput(
+        shinyjs::disabled(sdm_select(
           "model_id",
           width = 175,
           label = NULL,
@@ -800,7 +805,7 @@ sdm_inputs <- function(users) {
     nav_item(
       div(
         id = "div_id",
-        shinyjs::disabled(selectInput(
+        shinyjs::disabled(sdm_select(
           "species_id",
           width = 350,
           label = NULL,

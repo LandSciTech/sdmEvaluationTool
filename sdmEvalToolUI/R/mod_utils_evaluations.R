@@ -1,3 +1,80 @@
+#' Test the evaluations module
+#'
+#' @param component_id Character. Component to test.
+#' @param deployment_id Character. Deployment to test.
+#' @param model_id Character. Model to test.
+#' @param species_id Character. Species to test.
+#' @param user_id Character. User id to test.
+#' @param user_role Character. User role to test.
+#' @param user_admin Character. User admin role to test.
+#'
+#' @returns Shiny app
+#'
+#' @noRd
+#' @examplesIf interactive()
+#' test_mod_evaluations()
+#'
+#' # Test use of single quotes
+#' test_qs <- sdmEvalToolCore::default_questions
+#' test_qs <- test_qs[test_qs$component %in% c("model_fit", "model_summary"), ]
+#' test_qs$english[1] <- "Indicate your level of \'concern\' for these things"
+#' testthat::with_mocked_bindings(
+#'   fetch_questions = \(d, c) test_qs,
+#'   code = shiny::runApp(test_page_model())
+#' )
+#'
+#' testthat::with_mocked_bindings(
+#'   fetch_questions = \(d, c) test_qs,
+#'   code = shiny::runApp(test_mod_evaluations())
+#' )
+#'
+test_mod_evaluations <- function(
+  component_id = c("model_fit", "model_summary"),
+  deployment_id = "deployment1",
+  model_id = "bam_v5_can71",
+  species_id = "BBWO",
+  user_id = "testuser",
+  user_role = "evaluator",
+  user_admin = FALSE
+) {
+  if (testthat::is_testing()) {
+    sdmevaltool_options(
+      base = testthat::test_path("../../../misc/sdm_evaluation_results")
+    )
+  }
+
+  opts <- list(
+    user_id = user_id,
+    user_role = user_role,
+    user_admin = user_admin
+  )
+
+  ui <- bslib::page_navbar(
+    title = "SDM Tool Testing",
+    theme = sdm_theme(),
+    header = shinyjs::useShinyjs(),
+    nav_panel(
+      sdm_layout_sidebar(
+        sidebar = mod_utils_evaluations_ui(review_width = "50%")
+      )
+    )
+  )
+
+  server <- function(input, output, session) {
+    mod_utils_evaluations_server(
+      component_id = component_id,
+      deployment_id = deployment_id,
+      model_id = reactive(model_id),
+      species_id = reactive(species_id),
+      opts = purrr::map(opts, \(o) reactive(force(o))),
+      abandoned = reactiveVal(FALSE),
+      unsaved = reactiveVal(FALSE)
+    )
+  }
+
+  shiny::shinyApp(ui, server, options = list(port = 7405))
+}
+
 #' Utility Module 'Evaluations' UI
 #'
 #' Called by page-level modules to create the Evaluations UI in the right-hand
@@ -33,7 +110,7 @@ mod_utils_evaluations_ui <- function(
       },
       style = "margin-top: -15px;"
     ),
-    uiOutput(NS(id, "ui_questions")),
+    uiOutput(NS(id, "ui_questions"))
   )
 }
 
@@ -141,7 +218,6 @@ mod_utils_evaluations_server <- function(
       }
 
       req(questions_init())
-
       tagList(
         span(
           span("", class = "answer-changed"),

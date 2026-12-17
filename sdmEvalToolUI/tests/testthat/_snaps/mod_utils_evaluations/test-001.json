@@ -1,0 +1,118 @@
+{
+  "input": {
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-Confident": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-show": 0,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Over_prediction": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Uncertain_but_seems_inaccurate": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Under_prediction": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-show": 0,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_1": "",
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Greater_than_expected": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Less_than_expected": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-show": 0,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_1": "",
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-Comment": null,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-show": 0,
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_1": "",
+    "evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_5_0": "",
+    "evaluations-ready": "TRUE",
+    "evaluations-reset": 0,
+    "evaluations-save": 0
+  },
+  "output": {
+    "evaluations-modified": {
+      "message": "",
+      "call": "NULL",
+      "type": [
+        "shiny.silent.error",
+        "validation"
+      ]
+    },
+    "evaluations-ui_questions": {
+      "html": "<span style=\"font-size: 90%\">\n  <span class=\"answer-changed\"><\/span>\n  Modified (unsaved) response\n<\/span>\n<strong>\n  <span>Identify 'areas' on the map.<\/span>\n<\/strong>\n<div class=\"sub-question\">\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-Confident-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-Confident\">Identify <strong>Confident<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-Confident\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-Confident\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n<\/div>\n<button id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_1_0-show\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Show identified areas<\/span><\/button>\n<strong>\n  <span>Identify areas' on the map.<\/span>\n<\/strong>\n<div class=\"sub-question\">\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Over_prediction-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Over_prediction\">Identify <strong>Over prediction<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Over_prediction\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Over_prediction\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Under_prediction-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Under_prediction\">Identify <strong>Under prediction<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Under_prediction\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Under_prediction\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Uncertain_but_seems_inaccurate-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Uncertain_but_seems_inaccurate\">Identify <strong>Uncertain but seems inaccurate<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Uncertain_but_seems_inaccurate\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Uncertain_but_seems_inaccurate\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n<\/div>\n<button id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-show\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Show identified areas<\/span><\/button>\n<div class=\"shiny-panel-conditional\" data-display-if=\"(input[&#39;deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Over_prediction&#39;] || []).length &gt; 0 || (input[&#39;deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Under_prediction&#39;] || []).length &gt; 0 || (input[&#39;deployment1_bam_v5_can71_BBWO_spatial_prediction_2_0-Uncertain_but_seems_inaccurate&#39;] || []).length &gt; 0\" data-ns-prefix=\"evaluations-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_1-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_1\">\n        <span>\n          Please explain why the prediction inaccuracies are a problem for the identified areas, given the intended purpose of the model.\n          <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n            <template>\n              <div style=\"display:contents;\">\n                <h5>Model summary<\/h5>\n                <div class=\"popover-contents\"><p>BAM models were produced to describe the distribution and abundance of breeding landbirds across boreal Canada for population size estimation. Models were produced using machine learning for 143 species using a modular approach, with separate models constructured for each bird conservation region. Predictions are provided at a spatial resolution of 1Km2, with regions blended together for wall-to-wall predictions across Canada.<\/p>\n<\/div>\n                <h5>Model purpose<\/h5>\n                <div class=\"popover-contents\"><p>Population assessment, distribution mapping, spatial prioritization, habitat mapping<\/p>\n<\/div>\n                <h5>Inappropriate model uses<\/h5>\n                <div class=\"popover-contents\"><p>Any type of forecasting or backcasting, the predictors and model structure are not built for predicting outside the range of the data. Additionally, applications at very small spatial extents should be avoided due to the scale of modelling and generalization across the model subunits.<\/p>\n<\/div>\n              <\/div>\n              <div style=\"display:contents;\">Metadata<\/div>\n            <\/template>\n            <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n          <\/bslib-popover>\n        <\/span>\n      <\/label>\n      <input id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_2_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<strong>\n  <span>Identify areas’ on the map.<\/span>\n<\/strong>\n<div class=\"sub-question\">\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Greater_than_expected-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Greater_than_expected\">Identify <strong>Greater than expected<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Greater_than_expected\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Greater_than_expected\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Less_than_expected-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Less_than_expected\">Identify <strong>Less than expected<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Less_than_expected\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Less_than_expected\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n<\/div>\n<button id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-show\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Show identified areas<\/span><\/button>\n<div class=\"shiny-panel-conditional\" data-display-if=\"(input[&#39;deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Greater_than_expected&#39;] || []).length &gt; 0 || (input[&#39;deployment1_bam_v5_can71_BBWO_spatial_prediction_3_0-Less_than_expected&#39;] || []).length &gt; 0\" data-ns-prefix=\"evaluations-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_1-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_1\">\n        <span>Please explain why the uncertainty shown is not what you would expect.<\/span>\n      <\/label>\n      <input id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_3_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<strong>\n  <span>\n    Identify areas where you would like to provide additional comments, keeping in mind the purpose of the model.\n    <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n      <template>\n        <div style=\"display:contents;\">\n          <h5>Model summary<\/h5>\n          <div class=\"popover-contents\"><p>BAM models were produced to describe the distribution and abundance of breeding landbirds across boreal Canada for population size estimation. Models were produced using machine learning for 143 species using a modular approach, with separate models constructured for each bird conservation region. Predictions are provided at a spatial resolution of 1Km2, with regions blended together for wall-to-wall predictions across Canada.<\/p>\n<\/div>\n          <h5>Model purpose<\/h5>\n          <div class=\"popover-contents\"><p>Population assessment, distribution mapping, spatial prioritization, habitat mapping<\/p>\n<\/div>\n          <h5>Inappropriate model uses<\/h5>\n          <div class=\"popover-contents\"><p>Any type of forecasting or backcasting, the predictors and model structure are not built for predicting outside the range of the data. Additionally, applications at very small spatial extents should be avoided due to the scale of modelling and generalization across the model subunits.<\/p>\n<\/div>\n        <\/div>\n        <div style=\"display:contents;\">Metadata<\/div>\n      <\/template>\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n    <\/bslib-popover>\n  <\/span>\n<\/strong>\n<div class=\"sub-question\">\n  <div class=\"form-group shiny-input-container\">\n    <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-Comment-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-Comment\">Identify <strong>Comment<\/strong> areas<\/label>\n    <div>\n      <select class=\"shiny-input-select form-control\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-Comment\" multiple=\"multiple\"><option value=\"\">Add selected IDs<\/option><\/select>\n      <script type=\"application/json\" data-for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-Comment\" data-eval=\"[&quot;onInitialize&quot;]\">{\"delimiter\":\",\",\"create\":true,\"persist\":false,\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n    <\/div>\n  <\/div>\n<\/div>\n<button id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-show\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Show identified areas<\/span><\/button>\n<div class=\"shiny-panel-conditional\" data-display-if=\"(input[&#39;deployment1_bam_v5_can71_BBWO_spatial_prediction_4_0-Comment&#39;] || []).length &gt; 0\" data-ns-prefix=\"evaluations-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_1-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_1\">\n        <span>Please provide your additional comments about the identified areas.<\/span>\n      <\/label>\n      <input id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_4_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_5_0-label\" for=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_5_0\">\n    <span>\n      Provide any additional comments about the predictions, keeping in mind the purpose of the model.\n      <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n        <template>\n          <div style=\"display:contents;\">\n            <h5>Model summary<\/h5>\n            <div class=\"popover-contents\"><p>BAM models were produced to describe the distribution and abundance of breeding landbirds across boreal Canada for population size estimation. Models were produced using machine learning for 143 species using a modular approach, with separate models constructured for each bird conservation region. Predictions are provided at a spatial resolution of 1Km2, with regions blended together for wall-to-wall predictions across Canada.<\/p>\n<\/div>\n            <h5>Model purpose<\/h5>\n            <div class=\"popover-contents\"><p>Population assessment, distribution mapping, spatial prioritization, habitat mapping<\/p>\n<\/div>\n            <h5>Inappropriate model uses<\/h5>\n            <div class=\"popover-contents\"><p>Any type of forecasting or backcasting, the predictors and model structure are not built for predicting outside the range of the data. Additionally, applications at very small spatial extents should be avoided due to the scale of modelling and generalization across the model subunits.<\/p>\n<\/div>\n          <\/div>\n          <div style=\"display:contents;\">Metadata<\/div>\n        <\/template>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n      <\/bslib-popover>\n    <\/span>\n  <\/label>\n  <input id=\"evaluations-deployment1_bam_v5_can71_BBWO_spatial_prediction_5_0\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n<\/div>\n<div aria-labelledby=\"evaluations-ready-label\" class=\"form-group shiny-input-radiogroup shiny-input-container shinyjs-hide\" id=\"evaluations-ready\" role=\"radiogroup\">\n  <label class=\"control-label\" id=\"evaluations-ready-label\" for=\"evaluations-ready\"><\/label>\n  <div class=\"shiny-options-group\">\n    <div class=\"radio\">\n      <label>\n        <input type=\"radio\" name=\"evaluations-ready\" value=\"TRUE\" checked=\"checked\"/>\n        <span>TRUE<\/span>\n      <\/label>\n    <\/div>\n    <div class=\"radio\">\n      <label>\n        <input type=\"radio\" name=\"evaluations-ready\" value=\"FALSE\"/>\n        <span>FALSE<\/span>\n      <\/label>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"bslib-grid bslib-mb-spacing html-fill-item\" data-require-bs-caller=\"layout_column_wrap()\" data-require-bs-version=\"5\" style=\"grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr));grid-auto-rows:1fr;--bslib-grid-height:auto;--bslib-grid-height-mobile:auto;\">\n  <div class=\"bslib-grid-item bslib-gap-spacing html-fill-container\">\n    <button id=\"evaluations-save\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Save Responses<\/span><\/button>\n  <\/div>\n  <div class=\"bslib-grid-item bslib-gap-spacing html-fill-container\">\n    <button id=\"evaluations-reset\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Reset Responses<\/span><\/button>\n  <\/div>\n<\/div>",
+      "deps": [
+        {
+          "name": "selectize",
+          "version": "0.15.2",
+          "src": {
+            "href": "selectize-0.15.2"
+          },
+          "meta": null,
+          "script": [
+            "selectize.min.js",
+            "selectize-plugin-a11y.min.js"
+          ],
+          "stylesheet": "selectize.css",
+          "head": null,
+          "attachment": null,
+          "package": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-component-js",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-js-0.12.0"
+          },
+          "meta": null,
+          "script": [
+            {
+              "src": "components.min.js"
+            },
+            {
+              "src": "web-components.min.js",
+              "type": "module"
+            }
+          ],
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-component-css",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-css-0.12.0"
+          },
+          "meta": null,
+          "script": null,
+          "stylesheet": "bslib-component-css.min.css",
+          "head": null,
+          "attachment": null,
+          "package": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-tag-require",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-tag-require-0.12.0"
+          },
+          "meta": null,
+          "script": "tag-require.js",
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        },
+        {
+          "name": "htmltools-fill",
+          "version": "0.5.9",
+          "src": {
+            "href": "htmltools-fill-0.5.9"
+          },
+          "meta": null,
+          "script": null,
+          "stylesheet": "fill.css",
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        }
+      ]
+    }
+  },
+  "export": {
+
+  }
+}

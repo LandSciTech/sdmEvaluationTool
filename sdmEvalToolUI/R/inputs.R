@@ -43,7 +43,7 @@ yes_no_input <- function(...) {
 ordinal_input <- function(...) {
   expand_dots(...)
   label <- span(label, metadata_popover)
-  selectInput(
+  sdm_select(
     inputId = input_id_ns,
     label = label,
     choices = c(
@@ -79,7 +79,7 @@ spatial_input <- function(...) {
   label <- span(label, metadata_popover)
 
   id_inputs <- purrr::map(values, \(v) {
-    selectizeInput(
+    sdm_select(
       inputId = glue::glue("{input_id_ns}-{value_to_input(v)}"),
       label = HTML(glue::glue("Identify {strong(v)} areas")),
       choices = c("Add selected IDs" = ""),
@@ -194,7 +194,7 @@ ui_questions <- function(
             parent_id <- stringr::str_replace(question_id, "\\d+$", "0")
             if (parent_spatial) {
               condition <- glue::glue(
-                "input['{parent_id}-{parent_values}'].length > 0"
+                "(input['{parent_id}-{parent_values}'] || []).length > 0"
               ) |>
                 glue::glue_collapse(sep = " || ")
             } else {
@@ -286,10 +286,28 @@ ui_questions_update <- function(questions, spatial_ids = NULL) {
   })
 }
 
+#' Create Metadata Popovers
+#'
+#' @param metadata Data frame. Contains metadata_id, element, value.
+#'
+#' @returns HTML to create metadata popover
+#'
+#' @noRd
+#' @examplesIf interactive()
+#' ids <- c(paste0("o_utility_", 2:3), paste0("d_part_",1:3), paste0("m_estim_", 1:3))
+#' m <- prep_materials("model_metadata", model_id = "bam_v5_can71")
+#' m <- m[, c("metadata_id", "element", "value")]
+#' m <- m[m$metadata_id %in% ids, ]
+#' bslib::page(theme = sdm_theme(), ui_metadata(m))
+#'
+#' m$value[2] <- ""
+#' bslib::page(theme = sdm_theme(), ui_metadata(m))
+
 ui_metadata <- function(metadata) {
   if (nrow(metadata) == 0) {
     return(tagList())
   }
+  metadata <- metadata[metadata$value != "" & !is.na(metadata$value), ]
 
   popover(
     bsicons::bs_icon("exclamation-circle"),

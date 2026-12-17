@@ -42,35 +42,6 @@
                 "BBWO",
                 "BBWO"
               ],
-              "predictor": [
-                "PPTsm_1km",
-                "SCANFITamarack_5x5",
-                "StandardGreenup_1km",
-                "SCANFIJackPine_1km",
-                "VLCE_1km",
-                "SCANFIBalsamFir_1km",
-                "ERATavewt_1km",
-                "SCANFIheightcv_1km",
-                "MODISLCC_1km",
-                "LakeEdge_1km",
-                "ERATavesm_1km",
-                "SCANFIBalsamFir_5x5",
-                "StandardDormancy_1km",
-                "ERAPPTsmt_1km",
-                "ERAMAT_1km",
-                "SCANFIheight_5x5",
-                "Peatland_1km",
-                "ERAPPTwt_1km",
-                "SCANFITamarack_1km",
-                "SCANFIprcD_1km",
-                "SCANFIprcD_5x5",
-                "WetOccur_5x5",
-                "AHM_1km",
-                "DD18_1km",
-                "ERAMAP_1km",
-                "WetRecur_1km",
-                "Year"
-              ],
               "mean_rel_inf": [
                 36.4567601934897,
                 16.874129107656,
@@ -186,17 +157,41 @@
                 "Annual Climate",
                 "Wetland",
                 "Time"
+              ],
+              "predictor": [
+                "Mean summer precipitation 2",
+                "Landscape tamarack cover",
+                "Greenup day",
+                "Local jack pine cover",
+                "Local forest landcover class",
+                "Local balsam fir cover",
+                "Winter temperature",
+                "Local forest height variation",
+                "Local landcover class",
+                "Lake edge density",
+                "Summer temperature",
+                "Landscape balsam fir cover",
+                "Dormancy day",
+                "Summer precipitation",
+                "Annual temperature",
+                "Landscape forest height",
+                "Local peatland cover",
+                "Winter precipitation",
+                "Local tamarack cover",
+                "Local deciduous cover",
+                "Landscape deciduous cover",
+                "Landscape water occurrence",
+                "Heat moisture",
+                "Days above 18 degrees",
+                "Annual precipitation",
+                "Local water recurrence",
+                "Year"
               ]
             },
             "columns": [
               {
                 "id": "species_id",
                 "name": "species_id",
-                "type": "character"
-              },
-              {
-                "id": "predictor",
-                "name": "predictor",
                 "type": "character"
               },
               {
@@ -234,12 +229,17 @@
                 "id": "predictor_class",
                 "name": "predictor_class",
                 "type": "character"
+              },
+              {
+                "id": "predictor",
+                "name": "predictor",
+                "type": "character"
               }
             ],
             "searchable": true,
             "defaultPageSize": 27,
             "minRows": 27,
-            "dataKey": "18c23c1b3d6a9ca898501bee687be140",
+            "dataKey": "3c7bfae606c715b030b6f5987eea392c",
             "static": false
           },
           "children": [

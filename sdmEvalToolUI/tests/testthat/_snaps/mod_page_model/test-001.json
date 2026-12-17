@@ -1,0 +1,564 @@
+{
+  "input": {
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_0": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_1": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_fit_2_0": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_0": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_1": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_0": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_1": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_2": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_3": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_4": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_5": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_6": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_0": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_1": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_2": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_3": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_4": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_5": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_6": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_0": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_1": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_2": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_3": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_4": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_5": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_6": "",
+    "model-eval-deployment1_bam_v5_can71_BBWO_model_summary_6_0": "",
+    "model-eval-ready": "TRUE",
+    "model-eval-reset": 0,
+    "model-eval-save": 0,
+    "model-model_fit-model_fit__reactable__page": 1,
+    "model-model_fit-model_fit__reactable__pageSize": 7,
+    "model-model_fit-model_fit__reactable__pages": 1,
+    "model-model_fit-model_fit__reactable__selected": null,
+    "model-model_fit-model_fit__reactable__sorted": null,
+    "model-model_summary-model_summary__reactable__page": 1,
+    "model-model_summary-model_summary__reactable__pageSize": 27,
+    "model-model_summary-model_summary__reactable__pages": 1,
+    "model-model_summary-model_summary__reactable__selected": null,
+    "model-model_summary-model_summary__reactable__sorted": null
+  },
+  "output": {
+    "model-eval-modified": {
+      "message": "",
+      "call": "NULL",
+      "type": [
+        "shiny.silent.error",
+        "validation"
+      ]
+    },
+    "model-eval-ui_questions": {
+      "html": "<span style=\"font-size: 90%\">\n  <span class=\"answer-changed\"><\/span>\n  Modified (unsaved) response\n<\/span>\n<h5>Model Fit<\/h5>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_0\">\n    <span>Indicate your level of concern about the adequacy or appropriateness of the validation metrics.<\/span>\n  <\/label>\n  <div>\n    <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_0\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n    <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_0\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_fit_1_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_1-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_1\">\n        <span>Please explain your concerns and suggest additional metrics that should be used and why.<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_1_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_2_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_2_0\">\n    <span>\n      Please explain any additional concerns you have about model performance, given the purpose of the model.\n      <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n        <template>\n          <div style=\"display:contents;\">\n            <h5>Model purpose<\/h5>\n            <div class=\"popover-contents\"><p>Population assessment, distribution mapping, spatial prioritization, habitat mapping<\/p>\n<\/div>\n            <h5>Inappropriate model uses<\/h5>\n            <div class=\"popover-contents\"><p>Any type of forecasting or backcasting, the predictors and model structure are not built for predicting outside the range of the data. Additionally, applications at very small spatial extents should be avoided due to the scale of modelling and generalization across the model subunits.<\/p>\n<\/div>\n            <h5>Method used for data partitioning<\/h5>\n            <div class=\"popover-contents\"><p>Surveys were attributed to cells of a hexagonal grid (2.5 km diameter) and 1 survey per cell per year was randomly selected for each bootstrap.<\/p>\n<\/div>\n            <h5>Test data<\/h5>\n            <div class=\"popover-contents\"><p>Withheld data from each bootstrap were used for testing.<\/p>\n<\/div>\n            <h5>Coefficients<\/h5>\n            <div class=\"popover-contents\"><p>Coefficients are not produced by boosted regression trees, shape of marginal effects can be derived from model objects<\/p>\n<\/div>\n            <h5>Parameter uncertainty<\/h5>\n            <div class=\"popover-contents\"><p>Parameter uncertainty is not produced by boosted regression trees, estimate uncertainty can be derived by estimating across bootstraps<\/p>\n<\/div>\n            <h5>Variable importance<\/h5>\n            <div class=\"popover-contents\"><p>Variable importance is reported as percent of deviance explained in the model for each predictor.<\/p>\n<\/div>\n          <\/div>\n          <div style=\"display:contents;\">Metadata<\/div>\n        <\/template>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n      <\/bslib-popover>\n    <\/span>\n  <\/label>\n  <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_fit_2_0\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n<\/div>\n<h5>Model Summary<\/h5>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_0\">\n    <span>\n      Indicate your level of concern about the reported relative importance of predictors.\n      <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n        <template>\n          <div style=\"display:contents;\">\n            <h5>Variable importance<\/h5>\n            <div class=\"popover-contents\"><p>Variable importance is reported as percent of deviance explained in the model for each predictor.<\/p>\n<\/div>\n          <\/div>\n          <div style=\"display:contents;\">Metadata<\/div>\n        <\/template>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n      <\/bslib-popover>\n    <\/span>\n  <\/label>\n  <div>\n    <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_0\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n    <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_0\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_2_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_1-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_1\">\n        <span>Please explain which predictors would you expect to be more or less important and why.<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_2_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_0\">\n    <span>\n      Indicate your level of concern about the appropriateness of the modeling algorithm for the model objectives and application.\n      <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n        <template>\n          <div style=\"display:contents;\">\n            <h5>Model purpose<\/h5>\n            <div class=\"popover-contents\"><p>Population assessment, distribution mapping, spatial prioritization, habitat mapping<\/p>\n<\/div>\n            <h5>Inappropriate model uses<\/h5>\n            <div class=\"popover-contents\"><p>Any type of forecasting or backcasting, the predictors and model structure are not built for predicting outside the range of the data. Additionally, applications at very small spatial extents should be avoided due to the scale of modelling and generalization across the model subunits.<\/p>\n<\/div>\n            <h5>Model assumptions<\/h5>\n            <div class=\"popover-contents\"><table>\n<thead>\n<tr>\n<th align=\"left\">assumption<\/th>\n<th align=\"left\">implications for interpretation<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td align=\"left\">Habitat relationships vary across space<\/td>\n<td align=\"left\">Habitat covariates should be interepreted at the subregion level<\/td>\n<\/tr>\n<tr>\n<td align=\"left\">Observations represent breeding, territorial individuals<\/td>\n<td align=\"left\">Model should be interpreted as breeding habitat density.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n            <h5>Modelling techniques<\/h5>\n            <div class=\"popover-contents\"><p>Boosted regression tree<\/p>\n<\/div>\n            <h5>Model complexity<\/h5>\n            <div class=\"popover-contents\"><p>The model settings were chosen to yield complex response surfaces (an interaction depth of 3) because our goal is to accurately map the potential species' distribution in the region and our model is based on a large enough sample size for calibrating such complex response surfaces.<\/p>\n<\/div>\n            <h5>Model workflow<\/h5>\n            <div class=\"popover-contents\"><p>See Stralberg et al 2025 for modelling workflow (<a target = '_blank' href=\"https://doi.org/10.1002/ecs2.70405\">https://doi.org/10.1002/ecs2.70405<\/a>).<\/p>\n<\/div>\n          <\/div>\n          <div style=\"display:contents;\">Metadata<\/div>\n        <\/template>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n      <\/bslib-popover>\n    <\/span>\n  <\/label>\n  <div>\n    <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_0\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n    <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_0\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_3_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_1-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_1\">\n        <span>Please explain your concerns.<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_3_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_2-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_2\">\n        <span>How important is it to address this problem?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_2\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_2\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_3_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_3-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_3\">\n        <span>How difficult do you think it would be to address the problem?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_3\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_3\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_3_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_4-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_4\">\n        <span>What suggestions can you think of to address the problem?<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_4\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_3_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_5-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_5\">\n        <span>If the problem is not addressed, do you think this model can be used for the intended purpose?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_5\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_5\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_3_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_6-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_6\">\n        <span>If the problem is not addressed, what cautions or guidance should be offered to users of model predictions?<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_3_6\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_0\">\n    <span>\n      Indicate your level of concern about how well the modelling framework addresses important statistical assumptions.\n      <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n        <template>\n          <div style=\"display:contents;\">\n            <h5>Model assumptions<\/h5>\n            <div class=\"popover-contents\"><table>\n<thead>\n<tr>\n<th align=\"left\">assumption<\/th>\n<th align=\"left\">implications for interpretation<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td align=\"left\">Habitat relationships vary across space<\/td>\n<td align=\"left\">Habitat covariates should be interepreted at the subregion level<\/td>\n<\/tr>\n<tr>\n<td align=\"left\">Observations represent breeding, territorial individuals<\/td>\n<td align=\"left\">Model should be interpreted as breeding habitat density.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n            <h5>Model workflow<\/h5>\n            <div class=\"popover-contents\"><p>See Stralberg et al 2025 for modelling workflow (<a target = '_blank' href=\"https://doi.org/10.1002/ecs2.70405\">https://doi.org/10.1002/ecs2.70405<\/a>).<\/p>\n<\/div>\n            <h5>Model settings (fitting)<\/h5>\n            <div class=\"popover-contents\"><p>tree depth of 3,  Poisson distribution, learning rate determined at the model level to achieve minimum deviance with a number of trees between 1000 and 10000<\/p>\n<\/div>\n            <h5>Coefficients<\/h5>\n            <div class=\"popover-contents\"><p>Coefficients are not produced by boosted regression trees, shape of marginal effects can be derived from model objects<\/p>\n<\/div>\n            <h5>Parameter uncertainty<\/h5>\n            <div class=\"popover-contents\"><p>Parameter uncertainty is not produced by boosted regression trees, estimate uncertainty can be derived by estimating across bootstraps<\/p>\n<\/div>\n            <h5>Variable importance<\/h5>\n            <div class=\"popover-contents\"><p>Variable importance is reported as percent of deviance explained in the model for each predictor.<\/p>\n<\/div>\n            <h5>Threshold selection<\/h5>\n            <div class=\"popover-contents\"><p>Predictions are not thresholded<\/p>\n<\/div>\n          <\/div>\n          <div style=\"display:contents;\">Metadata<\/div>\n        <\/template>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n      <\/bslib-popover>\n    <\/span>\n  <\/label>\n  <div>\n    <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_0\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n    <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_0\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_4_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_1-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_1\">\n        <span>Please explain your concerns.<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_4_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_2-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_2\">\n        <span>How important is it to address this problem?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_2\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_2\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_4_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_3-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_3\">\n        <span>How difficult do you think it would be to address the problem?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_3\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_3\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_4_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_4-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_4\">\n        <span>What suggestions can you think of to address the problem?<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_4\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_4_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_5-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_5\">\n        <span>If the problem is not addressed, do you think this model can be used for the intended purpose?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_5\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_5\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_4_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_6-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_6\">\n        <span>If the problem is not addressed, what cautions or guidance should be offered to users of model predictions?<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_4_6\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_0\">\n    <span>\n      Indicate your level of concern about how well important biological assumptions are explained and justified.\n      <bslib-popover placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"popover()\">\n        <template>\n          <div style=\"display:contents;\">\n            <h5>Model summary<\/h5>\n            <div class=\"popover-contents\"><p>BAM models were produced to describe the distribution and abundance of breeding landbirds across boreal Canada for population size estimation. Models were produced using machine learning for 143 species using a modular approach, with separate models constructured for each bird conservation region. Predictions are provided at a spatial resolution of 1Km2, with regions blended together for wall-to-wall predictions across Canada.<\/p>\n<\/div>\n            <h5>Model purpose<\/h5>\n            <div class=\"popover-contents\"><p>Population assessment, distribution mapping, spatial prioritization, habitat mapping<\/p>\n<\/div>\n            <h5>Inappropriate model uses<\/h5>\n            <div class=\"popover-contents\"><p>Any type of forecasting or backcasting, the predictors and model structure are not built for predicting outside the range of the data. Additionally, applications at very small spatial extents should be avoided due to the scale of modelling and generalization across the model subunits.<\/p>\n<\/div>\n            <h5>Model assumptions<\/h5>\n            <div class=\"popover-contents\"><table>\n<thead>\n<tr>\n<th align=\"left\">assumption<\/th>\n<th align=\"left\">implications for interpretation<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td align=\"left\">Habitat relationships vary across space<\/td>\n<td align=\"left\">Habitat covariates should be interepreted at the subregion level<\/td>\n<\/tr>\n<tr>\n<td align=\"left\">Observations represent breeding, territorial individuals<\/td>\n<td align=\"left\">Model should be interpreted as breeding habitat density.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<\/div>\n            <h5>Model workflow<\/h5>\n            <div class=\"popover-contents\"><p>See Stralberg et al 2025 for modelling workflow (<a target = '_blank' href=\"https://doi.org/10.1002/ecs2.70405\">https://doi.org/10.1002/ecs2.70405<\/a>).<\/p>\n<\/div>\n          <\/div>\n          <div style=\"display:contents;\">Metadata<\/div>\n        <\/template>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-exclamation-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-hidden=\"true\" role=\"img\" ><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z\"><\/path><\/svg>\n      <\/bslib-popover>\n    <\/span>\n  <\/label>\n  <div>\n    <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_0\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n    <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_0\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_5_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_1-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_1\">\n        <span>Please explain your concerns.<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_1\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_5_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_2-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_2\">\n        <span>How important is it to address this problem?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_2\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_2\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_5_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_3-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_3\">\n        <span>How difficult do you think it would be to address the problem?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_3\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_3\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_5_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_4-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_4\">\n        <span>What suggestions can you think of to address the problem?<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_4\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_5_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_5-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_5\">\n        <span>If the problem is not addressed, do you think this model can be used for the intended purpose?<\/span>\n      <\/label>\n      <div>\n        <select class=\"shiny-input-select form-control\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_5\"><option value=\"\">Choose one<\/option>\n<option value=\"Extremely\">Extremely<\/option>\n<option value=\"Very\">Very<\/option>\n<option value=\"Moderately\">Moderately<\/option>\n<option value=\"Slightly\">Slightly<\/option>\n<option value=\"Not at all\">Not at all<\/option>\n<option value=\"Uncertain\">Uncertain<\/option><\/select>\n        <script type=\"application/json\" data-for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_5\" data-eval=\"[&quot;onInitialize&quot;]\">{\"onInitialize\":\"function() {\\n  this.$control_input.attr({\\n    'autocomplete': 'off',\\n    'data-1p-ignore': '',\\n    'data-lpignore': 'true',\\n    'data-bwignore': 'true',\\n    'data-form-type': 'other'\\n  });\\n}\",\"plugins\":[\"selectize-plugin-a11y\"]}<\/script>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"shiny-panel-conditional\" data-display-if=\"[&#39;Extremely&#39;, &#39;Very&#39;, &#39;Moderately&#39;, &#39;Slightly&#39;, &#39;Yes&#39;].includes(input.deployment1_bam_v5_can71_BBWO_model_summary_5_0)\" data-ns-prefix=\"model-eval-\">\n  <div class=\"sub-question\">\n    <div class=\"form-group shiny-input-container\">\n      <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_6-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_6\">\n        <span>If the problem is not addressed, what cautions or guidance should be offered to users of model predictions?<\/span>\n      <\/label>\n      <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_5_6\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"form-group shiny-input-container\">\n  <label class=\"control-label\" id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_6_0-label\" for=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_6_0\">\n    <span>Provide any additional comments about the model complexity or structure.<\/span>\n  <\/label>\n  <input id=\"model-eval-deployment1_bam_v5_can71_BBWO_model_summary_6_0\" type=\"text\" class=\"shiny-input-text form-control\" value data-update-on=\"change\"/>\n<\/div>\n<div aria-labelledby=\"model-eval-ready-label\" class=\"form-group shiny-input-radiogroup shiny-input-container shinyjs-hide\" id=\"model-eval-ready\" role=\"radiogroup\">\n  <label class=\"control-label\" id=\"model-eval-ready-label\" for=\"model-eval-ready\"><\/label>\n  <div class=\"shiny-options-group\">\n    <div class=\"radio\">\n      <label>\n        <input type=\"radio\" name=\"model-eval-ready\" value=\"TRUE\" checked=\"checked\"/>\n        <span>TRUE<\/span>\n      <\/label>\n    <\/div>\n    <div class=\"radio\">\n      <label>\n        <input type=\"radio\" name=\"model-eval-ready\" value=\"FALSE\"/>\n        <span>FALSE<\/span>\n      <\/label>\n    <\/div>\n  <\/div>\n<\/div>\n<div class=\"bslib-grid bslib-mb-spacing html-fill-item\" data-require-bs-caller=\"layout_column_wrap()\" data-require-bs-version=\"5\" style=\"grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr));grid-auto-rows:1fr;--bslib-grid-height:auto;--bslib-grid-height-mobile:auto;\">\n  <div class=\"bslib-grid-item bslib-gap-spacing html-fill-container\">\n    <button id=\"model-eval-save\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Save Responses<\/span><\/button>\n  <\/div>\n  <div class=\"bslib-grid-item bslib-gap-spacing html-fill-container\">\n    <button id=\"model-eval-reset\" type=\"button\" class=\"btn btn-default action-button\"><span class=\"action-label\">Reset Responses<\/span><\/button>\n  <\/div>\n<\/div>",
+      "deps": [
+        {
+          "name": "selectize",
+          "version": "0.15.2",
+          "src": {
+            "href": "selectize-0.15.2"
+          },
+          "meta": null,
+          "script": [
+            "selectize.min.js",
+            "selectize-plugin-a11y.min.js"
+          ],
+          "stylesheet": "selectize.css",
+          "head": null,
+          "attachment": null,
+          "package": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-component-js",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-js-0.12.0"
+          },
+          "meta": null,
+          "script": [
+            {
+              "src": "components.min.js"
+            },
+            {
+              "src": "web-components.min.js",
+              "type": "module"
+            }
+          ],
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-component-css",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-css-0.12.0"
+          },
+          "meta": null,
+          "script": null,
+          "stylesheet": "bslib-component-css.min.css",
+          "head": null,
+          "attachment": null,
+          "package": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-tag-require",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-tag-require-0.12.0"
+          },
+          "meta": null,
+          "script": "tag-require.js",
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        },
+        {
+          "name": "htmltools-fill",
+          "version": "0.5.9",
+          "src": {
+            "href": "htmltools-fill-0.5.9"
+          },
+          "meta": null,
+          "script": null,
+          "stylesheet": "fill.css",
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        }
+      ]
+    },
+    "model-model_fit-model_fit": {
+      "x": {
+        "tag": {
+          "name": "Reactable",
+          "attribs": {
+            "data": {
+              "metric": [
+                "Prevalence",
+                "Null.model.ROC.AUC",
+                "Final.model.ROC.AUC",
+                "Pseudo.R2",
+                "Concordance.correlation.coefficient",
+                "Overall.precision",
+                "Overall.accuracy"
+              ],
+              "value": [
+                0.0171999067078976,
+                0.574209603589645,
+                0.605114538443927,
+                0.00294378294817931,
+                0.766697427733587,
+                0.901569293594256,
+                0.85040321712491
+              ]
+            },
+            "columns": [
+              {
+                "id": "metric",
+                "name": "metric",
+                "type": "character"
+              },
+              {
+                "id": "value",
+                "name": "value",
+                "type": "numeric",
+                "format": {
+                  "cell": {
+                    "digits": 3
+                  },
+                  "aggregated": {
+                    "digits": 3
+                  }
+                }
+              }
+            ],
+            "searchable": true,
+            "defaultPageSize": 7,
+            "minRows": 7,
+            "dataKey": "14ff5cceb914291633e2ce00a8485922",
+            "static": false
+          },
+          "children": [
+
+          ]
+        },
+        "class": "reactR_markup"
+      },
+      "evals": [
+
+      ],
+      "jsHooks": [
+
+      ],
+      "deps": [
+
+      ]
+    },
+    "model-model_fit-tooltip": {
+      "html": "<bslib-tooltip placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"tooltip()\">\n  <template>Model goodness-of-fit metrics.<\/template>\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-info-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-label=\"Details\" role=\"img\" ><title>Details<\/title><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z\"><\/path><\/svg>\n<\/bslib-tooltip>",
+      "deps": [
+        {
+          "name": "bslib-component-js",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-js-0.12.0"
+          },
+          "meta": null,
+          "script": [
+            {
+              "src": "components.min.js"
+            },
+            {
+              "src": "web-components.min.js",
+              "type": "module"
+            }
+          ],
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-component-css",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-css-0.12.0"
+          },
+          "meta": null,
+          "script": null,
+          "stylesheet": "bslib-component-css.min.css",
+          "head": null,
+          "attachment": null,
+          "package": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-tag-require",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-tag-require-0.12.0"
+          },
+          "meta": null,
+          "script": "tag-require.js",
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        }
+      ]
+    },
+    "model-model_summary-model_summary": {
+      "x": {
+        "tag": {
+          "name": "Reactable",
+          "attribs": {
+            "data": {
+              "species_id": [
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO",
+                "BBWO"
+              ],
+              "mean_rel_inf": [
+                36.4567601934897,
+                16.874129107656,
+                6.07867420522427,
+                5.78080667015532,
+                5.29030535010958,
+                3.19702435488563,
+                2.83885808254557,
+                2.74347102516286,
+                2.37306770917143,
+                2.12785733393348,
+                2.0626778168246,
+                1.97895331518898,
+                1.52210335023304,
+                1.18883616834066,
+                1.1118399507589,
+                1.09924285377696,
+                1.09479176014692,
+                1.08249135335364,
+                0.87485381326752,
+                0.839971519489369,
+                0.756881192859737,
+                0.62876568938489,
+                0.540750107217679,
+                0.517764635997544,
+                0.392124206172402,
+                0.363438562494299,
+                0.183559672159036
+              ],
+              "sd_rel_inf": [
+                10.2893341826799,
+                5.11008564592499,
+                3.48452445184035,
+                3.20112310324113,
+                2.62087538721315,
+                3.01982180313901,
+                0.834879358298509,
+                2.14047194411749,
+                1.01770462297928,
+                1.44571213338855,
+                1.53650338416809,
+                0.762799265132163,
+                1.4825037110049,
+                0.909137519050707,
+                1.25847437302239,
+                0.852216097782747,
+                0.686296836645483,
+                0.761587198379778,
+                0.581161203502131,
+                0.496449723415274,
+                0.449282850057651,
+                0.409201120753764,
+                0.370427495489408,
+                0.464591019658733,
+                0.314169620278258,
+                0.563309479677145,
+                0.189312117309075
+              ],
+              "n_boots": [
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "predictor_class": [
+                "Climate Normals",
+                "Veg Species",
+                "Annual Climate",
+                "Veg Species",
+                "Landcover",
+                "Veg Species",
+                "Annual Climate",
+                "Veg Structure",
+                "Landcover",
+                "Wetland",
+                "Annual Climate",
+                "Veg Species",
+                "Annual Climate",
+                "Annual Climate",
+                "Annual Climate",
+                "Veg Structure",
+                "Wetland",
+                "Annual Climate",
+                "Veg Species",
+                "Veg Species",
+                "Veg Species",
+                "Wetland",
+                "Climate Normals",
+                "Climate Normals",
+                "Annual Climate",
+                "Wetland",
+                "Time"
+              ],
+              "predictor": [
+                "Mean summer precipitation 2",
+                "Landscape tamarack cover",
+                "Greenup day",
+                "Local jack pine cover",
+                "Local forest landcover class",
+                "Local balsam fir cover",
+                "Winter temperature",
+                "Local forest height variation",
+                "Local landcover class",
+                "Lake edge density",
+                "Summer temperature",
+                "Landscape balsam fir cover",
+                "Dormancy day",
+                "Summer precipitation",
+                "Annual temperature",
+                "Landscape forest height",
+                "Local peatland cover",
+                "Winter precipitation",
+                "Local tamarack cover",
+                "Local deciduous cover",
+                "Landscape deciduous cover",
+                "Landscape water occurrence",
+                "Heat moisture",
+                "Days above 18 degrees",
+                "Annual precipitation",
+                "Local water recurrence",
+                "Year"
+              ]
+            },
+            "columns": [
+              {
+                "id": "species_id",
+                "name": "species_id",
+                "type": "character"
+              },
+              {
+                "id": "mean_rel_inf",
+                "name": "mean_rel_inf",
+                "type": "numeric",
+                "format": {
+                  "cell": {
+                    "digits": 3
+                  },
+                  "aggregated": {
+                    "digits": 3
+                  }
+                }
+              },
+              {
+                "id": "sd_rel_inf",
+                "name": "sd_rel_inf",
+                "type": "numeric",
+                "format": {
+                  "cell": {
+                    "digits": 3
+                  },
+                  "aggregated": {
+                    "digits": 3
+                  }
+                }
+              },
+              {
+                "id": "n_boots",
+                "name": "n_boots",
+                "type": "numeric"
+              },
+              {
+                "id": "predictor_class",
+                "name": "predictor_class",
+                "type": "character"
+              },
+              {
+                "id": "predictor",
+                "name": "predictor",
+                "type": "character"
+              }
+            ],
+            "searchable": true,
+            "defaultPageSize": 27,
+            "minRows": 27,
+            "dataKey": "3c7bfae606c715b030b6f5987eea392c",
+            "static": false
+          },
+          "children": [
+
+          ]
+        },
+        "class": "reactR_markup"
+      },
+      "evals": [
+
+      ],
+      "jsHooks": [
+
+      ],
+      "deps": [
+
+      ]
+    },
+    "model-model_summary-tooltip": {
+      "html": "<bslib-tooltip placement=\"auto\" bsOptions=\"[]\" data-require-bs-version=\"5\" data-require-bs-caller=\"tooltip()\">\n  <template>Model summary.<\/template>\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" class=\"bi bi-info-circle \" style=\"height:1em;width:1em;fill:currentColor;vertical-align:-0.125em;\" aria-label=\"Details\" role=\"img\" ><title>Details<\/title><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"><\/path>\n<path d=\"m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z\"><\/path><\/svg>\n<\/bslib-tooltip>",
+      "deps": [
+        {
+          "name": "bslib-component-js",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-js-0.12.0"
+          },
+          "meta": null,
+          "script": [
+            {
+              "src": "components.min.js"
+            },
+            {
+              "src": "web-components.min.js",
+              "type": "module"
+            }
+          ],
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-component-css",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-component-css-0.12.0"
+          },
+          "meta": null,
+          "script": null,
+          "stylesheet": "bslib-component-css.min.css",
+          "head": null,
+          "attachment": null,
+          "package": null,
+          "all_files": true
+        },
+        {
+          "name": "bslib-tag-require",
+          "version": "0.12.0",
+          "src": {
+            "href": "bslib-tag-require-0.12.0"
+          },
+          "meta": null,
+          "script": "tag-require.js",
+          "stylesheet": null,
+          "head": null,
+          "attachment": null,
+          "all_files": true
+        }
+      ]
+    }
+  },
+  "export": {
+
+  }
+}

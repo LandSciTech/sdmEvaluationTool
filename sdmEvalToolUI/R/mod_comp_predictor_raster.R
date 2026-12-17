@@ -106,7 +106,7 @@ mod_comp_predictor_raster_server <- function(
 
     # Switch among map layers
     output$ui_selectors <- renderUI({
-      selectInput(
+      sdm_select(
         ns("predictor"),
         label = "Predictor",
         choices = names(predictor_raster())
