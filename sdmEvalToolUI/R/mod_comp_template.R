@@ -78,9 +78,7 @@ template_table <- function(template) {
     template,
     defaultPageSize = nrow(template),
     minRows = nrow(template),
-    columns = list(
-      disp = reactable::colDef(format = reactable::colFormat(digits = 3))
-    ),
+    columns = col_defs(template),
     searchable = TRUE
   )
 }

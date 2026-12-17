@@ -74,21 +74,21 @@ model_summary_table <- function(model_summary) {
   } else {
     size <- nrow(model_summary)
   }
+
+  # Drop species id if present
+  if ("species_id" %in% names(model_summary)) {
+    model_summary$species_id <- NULL
+  }
+
   reactable::reactable(
     model_summary,
     searchable = TRUE,
     defaultPageSize = size,
     minRows = size,
-    columns = list(
-      mean_rel_inf = reactable::colDef(
-        format = reactable::colFormat(digits = 3)
-      ),
-      sd_rel_inf = reactable::colDef(
-        format = reactable::colFormat(digits = 3)
-      )
-    )
+    columns = col_defs(model_summary)
   )
 }
+
 
 #' Prepare Model Summary Data
 #'
